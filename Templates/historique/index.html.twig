@@ -1,0 +1,85 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Historique des projets{% endblock %}
+
+{% block body %}
+<div class="container mt-5" style="padding-top: 60px; max-width: 100%; padding-left: 320px; padding-right: 100px;">
+    <h1 class="text-center mb-4" style="
+        font-size: 2.7em;
+        font-weight: 600;
+        color: #333;
+        text-shadow: 0 2px 4px rgba(32, 32, 32, 0.1);
+        letter-spacing: 1px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        position: relative;
+        display: block;
+        margin: 0 auto;
+        padding-bottom: 10px;
+        margin-bottom: 10px;
+        margin-top: 5px;
+    
+        Historique des projets
+        <span style="
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50%;
+            height: 3px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 2px;
+            animation: underlineAnimation 3s linear infinite alternate;
+        "></span>
+    </h1>
+
+    <style>
+        @keyframes underlineAnimation {
+            0% {
+                width: 50%;
+            }
+            100% {
+                width: 80%;
+            }
+        }
+    </style>
+
+    <div class="card shadow-sm" style="width: 100%; margin-bottom: 0px;">
+        <div class="card-body p-4">
+
+            <div class="d-flex justify-content-end mb-3">
+                <a href="{{ path('projet_list') }}" class="btn btn-outline-primary">
+                    <i class="bi bi-list-task"></i> Voir les projets
+                </a>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover table-bordered align-middle">
+                    <thead style="background-color: #a9d9de; color: #000;">
+                        <tr>
+                            <th class="text-center" style="background-color: #76aaaa; color: #fff;">Projet</th>
+                            <th class="text-center" style="background-color: #76aaaa; color: #fff;">Action</th>
+                            <th class="text-center" style="background-color: #76aaaa; color: #fff;">Effectué par</th>
+                            <th class="text-center" style="background-color: #76aaaa; color: #fff;">Date de l'action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for entry in historique %}
+                            <tr>
+                                <td class="text-center"><strong>{{ entry.projet.nomP }}</strong></td>
+                                <td class="text-center">{{ entry.action }}</td>
+                                <td class="text-center">{{ entry.User.email }}</td>
+                                <td class="text-center">{{ entry.dateAction|date('d/m/Y à H:i') }}</td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="4" class="text-center text-muted">Aucune action enregistrée.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

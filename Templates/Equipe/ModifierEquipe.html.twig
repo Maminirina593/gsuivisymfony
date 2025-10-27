@@ -1,0 +1,85 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier une Équipe{% endblock %}
+
+{% block body %}
+<div class="container mt-5" style="padding-top: 100px;">
+
+    <!-- Modal de modification d'équipe -->
+    <div class="modal fade" id="editEquipeModal" tabindex="-1" aria-labelledby="editEquipeModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content shadow-lg rounded-4"> <!-- Ombre et arrondi -->
+                <div class="modal-header text-center border-0"> <!-- Centrage du titre et suppression de la bordure -->
+                    <h3 class="modal-title text-primary fw-bold w-100" id="editEquipeModalLabel" style="text-align: center;">
+                        Modifier une Équipe
+                    </h3>
+                    <!-- Bouton "X" : redirection vers la liste -->
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" onclick="window.location.href='{{ path('equipe_list') }}'"></button>
+                </div>
+                <div class="modal-body bg-light p-4">
+
+                    {{ form_start(form, {'attr': {'class': 'needs-validation'}}) }}
+
+                    <!-- Champ Nom de l'Équipe -->
+                    <div class="mb-3">
+                        {{ form_label(form.nomEquipe, 'Nom de l\'Équipe', {'label_attr': {'class': 'form-label text-muted'}}) }}
+                        {{ form_widget(form.nomEquipe, {
+                            'attr': {
+                                'class': 'form-control form-control-lg border-2 rounded-3 shadow-sm bg-white', 
+                                'placeholder': 'Entrez le nom de l\'équipe',
+                                'style': 'background-color: #f5f7fa; border: 2px solid #ccc;'
+                            }
+                        }) }}
+                        {{ form_errors(form.nomEquipe) }}
+                    </div>
+
+                    <!-- Champ Description de l'Équipe -->
+                    <div class="mb-3">
+                        {{ form_label(form.chefEquipe, 'Description de l\'Équipe', {'label_attr': {'class': 'form-label text-muted'}}) }}
+                        {{ form_widget(form.chefEquipe, {
+                            'attr': {
+                                'class': 'form-control form-control-lg border-2 rounded-3 shadow-sm bg-white', 
+                                'placeholder': 'Entrez la description de l\'équipe',
+                                'style': 'background-color: #f5f7fa; border: 2px solid #ccc;'
+                            }
+                        }) }}
+                        {{ form_errors(form.chefEquipe) }}
+                    </div>
+
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <!-- Bouton "Annuler" : redirection vers la liste -->
+                    <button type="button" class="btn btn-outline-secondary me-2" data-bs-dismiss="modal" onclick="window.location.href='{{ path('equipe_list') }}'">
+                        <i class="fas fa-times-circle me-2"></i> Annuler
+                    </button>
+                    
+                    <button type="submit" class="btn btn-success text-white">
+                        <i class="fas fa-check-circle"></i> Modifier
+                    </button>
+                </div>
+                {{ form_end(form) }}
+            </div>
+        </div>
+    </div>
+
+    <!-- Ouvrir le modal -->
+    <script type="text/javascript">
+        window.onload = function() {
+            var modalElement = document.getElementById('editEquipeModal');
+            var modalInstance = new bootstrap.Modal(modalElement);
+
+            // Ouvrir la modale à l'initialisation
+            modalInstance.show();
+
+            // Ajouter un événement pour fermer la modale et rediriger lorsque l'on clique à l'extérieur
+            modalElement.addEventListener('click', function(event) {
+                // Vérifier si l'événement de clic vient de l'extérieur de la modale
+                if (!event.target.closest('.modal-dialog')) {
+                    window.location.href = '{{ path('equipe_list') }}';
+                }
+            });
+        };
+    </script>
+
+</div>
+{% endblock %}

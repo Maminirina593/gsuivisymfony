@@ -1,0 +1,291 @@
+# Route Pour Register
+app_register:
+    path: /register
+    controller: App\Controller\RegistrationController::register
+# Route Pour Connexion
+app_login:
+    path: /login
+    controller: App\Controller\SecurityController::login
+app_logout:
+    path: /logout
+    methods: ['GET']
+# dashboard Utilisateur
+app_dashboard:
+    path: /dashboard
+    controller: App\Controller\DashboardController::index
+
+# dashboard Admin
+app_admindashboard:
+    path: /DashboardAdmin
+    controller: App\Controller\DashboardAdminController::index
+
+# Route Direction
+liste_direction:
+    path: /direction/Liste
+    controller: App\Controller\DirectionController::index
+    methods: ['GET', 'POST']
+ajout_direction:
+    path: /direction/Ajout
+    controller: App\Controller\DirectionController::add
+    methods: ['GET', 'POST']
+
+affiche_direction:
+    path: /direction/Voir/{id}
+    controller: App\Controller\DirectionController::view
+
+modifier_direction:
+    path: /direction/Modifier/{id}
+    controller: App\Controller\DirectionController::edit
+
+supprimer_direction:
+    path: /direction/Supprimer/{id}
+    controller: App\Controller\DirectionController::delete
+    methods: [POST]
+
+# Route Pour Fonction
+fonction_list:
+    path: /fonction/Liste
+    controller: App\Controller\FonctionController::index
+    methods: ['GET', 'POST']
+fonction_ajout:
+    path: /fonction/Ajout
+    controller: App\Controller\FonctionController::add
+    methods: ['GET', 'POST']
+
+fonction_view:
+    path: /fonction/Voir/{id}
+    controller: App\Controller\FonctionController::view
+
+fonction_edit:
+    path: /fonction/Modifier/{id}
+    controller: App\Controller\FonctionController::edit
+
+fonction_delete:
+    path: /fonction/Supprimer/{id}
+    controller: App\Controller\FonctionController::delete
+    methods: [POST]
+
+# Route Pour Categorie 
+categorie_list:
+    path: /categories/Liste
+    controller: App\Controller\CategorieController::index
+    methods: ['GET', 'POST']
+categorie_add:
+    path: /categories/Ajout
+    controller: App\Controller\CategorieController::add
+    methods: ['GET', 'POST']
+
+categorie_view:
+    path: /categories/Voir/{id}
+    controller: App\Controller\CategorieController::view
+
+categorie_edit:
+    path: /categories/Modifier/{id}
+    controller: App\Controller\CategorieController::edit
+
+categorie_delete:
+    path: /categories/Supprimer/{id}
+    controller: App\Controller\CategorieController::delete
+    methods: [POST]
+
+# Route Pour Statut 
+statut_list:
+    path: /statut/Liste
+    controller: App\Controller\StatutController::index
+    methods: ['GET', 'POST']
+statut_ajout:
+    path: /statut/Ajout
+    controller: App\Controller\StatutController::add
+    methods: ['GET', 'POST']
+
+statut_view:
+    path: /statut/Voir/{id}
+    controller: App\Controller\StatutController::view
+
+statut_edit:
+    path: /statut/Modifier/{id}
+    controller: App\Controller\StatutController::edit
+
+statut_delete:
+    path: /statut/Supprimer/{id}
+    controller: App\Controller\StatutController::delete
+    methods: [POST]
+
+# Route Pour Individu
+individu_list:
+    path: /individu/Liste
+    controller: App\Controller\IndividuController::index
+    methods: ['GET', 'POST']
+ajout_individu:
+    path: /individu/Ajout
+    controller: App\Controller\IndividuController::add
+    methods: ['GET', 'POST']
+
+individu_view:
+    path: /individu/Voir/{id}
+    controller: App\Controller\IndividuController::view
+
+modifier_individu:
+    path: /individu/Modifier/{id}
+    controller: App\Controller\IndividuController::edit
+
+individu_delete:
+    path: /individu/Supprimer/{id}
+    controller: App\Controller\IndividuController::delete
+    methods: [POST]
+
+# Route Pour MembreEquipe
+liste_membre_equipe:
+    path: /MembreEquipe/Liste
+    controller: App\Controller\MembreEquipeController::index
+    methods: ['GET', 'POST']
+ajout_membre_equipe:
+    path: /MembreEquipe/Ajout
+    controller: App\Controller\MembreEquipeController::add
+    methods: ['GET', 'POST']
+
+affiche_membre_equipe:
+    path: /MembreEquipe/Voir/{id}
+    controller: App\Controller\MembreEquipeController::view
+
+modifier_membre_equipe:
+    path: /MembreEquipe/Modifier/{id}
+    controller: App\Controller\MembreEquipeController::edit
+
+supprimer_membre_equipe:
+    path: /MembreEquipen/Supprimer/{id}
+    controller: App\Controller\MembreEquipeController::delete
+    methods: [POST]
+
+# Route Pour Equipe
+equipe_list:
+    path: /equipe/Liste
+    controller: App\Controller\EquipeController::index
+    methods: ['GET', 'POST']
+equipe_add:
+    path: /equipe/Ajout
+    controller: App\Controller\EquipeController::add
+    methods: ['GET', 'POST']
+
+equipe_view:
+    path: /equipe/Voir/{id}
+    controller: App\Controller\EquipeController::view
+
+equipe_edit:
+    path: /equipe/Modifier/{id}
+    controller: App\Controller\EquipeController::edit
+
+equipe_delete:
+    path: /equipe/Supprimer/{id}
+    controller: App\Controller\EquipeController::delete
+    methods: [POST]
+
+# Route Pour Projet
+projet_list:
+    path: /Projet/Liste
+    controller: App\Controller\ProjetController::index
+    methods: ['GET', 'POST']
+ajout_projet:
+    path: /Projet/Ajout
+    controller: App\Controller\ProjetController::add
+    methods: ['GET', 'POST']
+
+projet_voir:
+    path: /Projet/Voir/{id}
+    controller: App\Controller\ProjetController::view
+
+modifier_projet:
+    path: /Projet/Modifier/{id}
+    controller: App\Controller\ProjetController::edit
+
+projet_delete:
+    path: /Projet/Supprimer/{id}
+    controller: App\Controller\ProjetController::delete
+    methods: [POST]
+
+projet_pdf:
+    path: /Projet/pdf
+    controller: App\Controller\ProjetController::printProjectsPdf
+
+projet_pdf_detail:
+    path: /Projet/PdfDetail/{id}
+    controller: App\Controller\ProjetController::printProjectDetailsPDF
+
+# Route Pour Tache
+tache_list:
+    path: /tache/Liste
+    controller: App\Controller\TacheController::index
+    methods: ['GET', 'POST']
+tache_add:
+    path: /tache/Ajout
+    controller: App\Controller\TacheController::add
+    methods: ['GET', 'POST']
+
+tache_view:
+    path: /tache/Voir/{id}
+    controller: App\Controller\TacheController::view
+
+tache_edit:
+    path: /tache/Modifier/{id}
+    controller: App\Controller\TacheController::edit
+
+tache_delete:
+    path: /tache/Supprimer/{id}
+    controller: App\Controller\TacheController::delete
+    methods: [POST]
+
+
+# Route vers utilisateur
+utilisateur_list:
+    path: /Utilisateur/list
+    controller: App\Controller\UtilisateurController::list
+utilisateur_modifier_roles:
+    path: /Utilisateur/{id}/modifier-roles
+    controller: App\Controller\UtilisateurController::modifyRoles
+
+
+
+# Route alternative facultative vers '/Accueil'
+accueil:
+  path: /
+  controller: App\Controller\AccueilController::index
+
+
+# Route vers l'index de l'historique (liste de toutes les actions)
+app_historique:
+    path: /historique
+    controller: App\Controller\HistoriqueController::index
+
+# Route vers l'historique d'un projet spécifique
+app_historique_projet:
+    path: /historique/projet/{id}
+    controller: App\Controller\HistoriqueController::projetHistory
+# Route pour restauration
+projet_restore:
+    path: /Projet/Restauration/{id}
+    controller: App\Controller\ProjetController::restore
+    methods: [POST]
+    
+# Eureur 404
+error_404:
+    path: /{any}
+    defaults:
+        _controller: 'App\Controller\ErrorController::error404'
+    requirements:
+        any: '.+'  # Ceci capture toutes les routes non définies (404)
+# Route pour changer profile et mot de passe
+profile_update:
+    path: /profile/update
+    controller: App\Controller\ProfileController::updateProfile
+    methods: ['POST']
+    requirements:
+        _is_granted: 'ROLE_USER'
+
+change_password:
+    path: /profile/change-password
+    controller: App\Controller\ProfileController::changePassword
+    methods: ['GET', 'POST']
+    requirements:
+        _is_granted: 'ROLE_USER'
+
+

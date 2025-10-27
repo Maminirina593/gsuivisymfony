@@ -1,0 +1,66 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier une Exécution{% endblock %}
+
+{% block body %}
+<div class="container mt-5" style="margin-top: 30px; padding-top:30px; padding-left: 170px; padding-right: 100px;">
+    <!-- Modal de modification d'exécution -->
+    <div class="modal fade" id="editExecutionModal" tabindex="-1" aria-labelledby="editExecutionModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content shadow-lg rounded-4"> <!-- Ombre et arrondi -->
+                <div class="modal-header text-center border-0"> <!-- Centrage du titre et suppression de la bordure -->
+                    <h5 class="modal-title text-primary fw-bold" id="editExecutionModalLabel">Modifier une Exécution</h5>
+                    <!-- Bouton "X" : redirection vers la liste -->
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" onclick="window.location.href='{{ path('execution_list') }}'"></button>
+                </div>
+                <div class="modal-body bg-light p-4"> <!-- Fond plus clair pour une meilleure lisibilité -->
+                    {{ form_start(form, {'attr': {'class': 'needs-validation'}}) }}
+
+                    <!-- Champ Mode d'Exécution -->
+                    <div class="mb-4">
+                        {{ form_label(form.ModeE, 'Mode d\'Exécution', {'label_attr': {'class': 'form-label text-muted'}}) }}
+                        {{ form_widget(form.ModeE, {
+                            'attr': {
+                                'class': 'form-control form-control-lg border-2 rounded-3 shadow-sm bg-white', 
+                                'placeholder': 'Saisissez le mode d\'exécution',
+                                'style': 'background-color: #f5f7fa; border: 2px solid #ccc;'
+                            }
+                        }) }}
+                        {{ form_errors(form.ModeE) }}
+                    </div>
+
+                    <!-- Vous pouvez ajouter d'autres champs pour l'exécution ici, si nécessaire -->
+
+                </div>
+                <div class="modal-footer justify-content-center"> <!-- Centrer les boutons -->
+                    <!-- Bouton "Annuler" : redirection vers la liste -->
+                    <button type="button" class="btn btn-outline-secondary me-2" data-bs-dismiss="modal" onclick="window.location.href='{{ path('execution_list') }}'">Annuler</button>
+                    <button type="submit" class="btn btn-success text-white">
+                        <i class="fas fa-check-circle"></i> Modifier
+                    </button>
+                </div>
+                {{ form_end(form) }}
+            </div>
+        </div>
+    </div>
+
+    <!-- Ouvrir le modal -->
+    <script type="text/javascript">
+        window.onload = function() {
+            var modalElement = document.getElementById('editExecutionModal');
+            var modalInstance = new bootstrap.Modal(modalElement);
+
+            // Ouvrir la modale à l'initialisation
+            modalInstance.show();
+
+            // Ajouter un événement pour fermer la modale et rediriger lorsque l'on clique à l'extérieur
+            modalElement.addEventListener('click', function(event) {
+                // Vérifier si l'événement de clic vient de l'extérieur de la modale
+                if (!event.target.closest('.modal-dialog')) {
+                    window.location.href = '{{ path('execution_list') }}';
+                }
+            });
+        };
+    </script>
+</div>
+{% endblock %}

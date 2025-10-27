@@ -1,0 +1,47 @@
+security:
+    # Configuration pour les mots de passe
+    role_hierarchy:
+        ROLE_ADMIN: ROLE_USER
+        
+    password_hashers:
+        App\Entity\User:
+            algorithm: auto
+
+    providers:
+        app_user_provider:
+            entity:
+                class: App\Entity\User
+                property: email
+
+    firewalls:
+        main:
+            pattern: ^/
+            security: true
+            logout:
+                path: app_logout              # Définir le chemin de déconnexion
+                target: /login                 # Redirection vers la page de connexion après déconnexion
+                invalidate_session: true       # Assurer que la session est invalidée (session détruite)
+
+            # Authentificateur personnalisé
+            custom_authenticator: App\Security\LoginFormAuthenticator
+
+            # Formulaire de connexion
+            form_login:
+                login_path: app_login
+                check_path: app_login
+                enable_csrf: true
+                csrf_token_id: authenticate
+                
+           
+            # Définir le point d'entrée
+            entry_point: App\Security\LoginFormAuthenticator
+
+            remember_me:
+                secret: '%kernel.secret%'
+                lifetime: 604800
+                path: /
+
+    access_control:
+        - { path: ^/login, roles: PUBLIC_ACCESS }
+        - { path: ^/register, roles: PUBLIC_ACCESS }
+        - { path: ^/, roles: ROLE_USER }

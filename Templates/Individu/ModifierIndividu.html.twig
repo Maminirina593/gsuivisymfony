@@ -1,0 +1,87 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier un Individu{% endblock %}
+
+{% block body %}
+<div class="container mt-5" style="padding-top: 100px;">
+
+    <!-- Modal de modification d'individu -->
+    <div class="modal fade" id="modifyIndividuModal" tabindex="-1" aria-labelledby="modifyIndividuModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" style="max-width: 700px;">
+            <div class="modal-content shadow-lg rounded-4 animate__animated animate__fadeIn">
+                <div class="modal-header text-center border-0">
+                    <h3 class="modal-title text-primary fw-bold w-100" id="modifyIndividuModalLabel" style="text-align: center;">
+                        Modifier un Individu
+                    </h3>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" onclick="window.location.href='{{ path('individu_list') }}'"></button>
+                </div>
+                <div class="modal-body bg-light p-4">
+
+                    {{ form_start(form, {'attr': {'class': 'needs-validation'}}) }}
+
+                    <div class="mb-3">
+                        {{ form_label(form.nom, 'Nom', {'label_attr': {'class': 'form-label text-muted'}}) }}
+                        {{ form_widget(form.nom, {
+                            'attr': {
+                                'class': 'form-control form-control-lg border-2 rounded-3 shadow-sm bg-white animate__animated animate__fadeInLeft',
+                                'placeholder': 'Entrez le nom de l\'individu',
+                                'style': 'background-color: #f5f7fa; border: 2px solid #ccc;'
+                            }
+                        }) }}
+                        {{ form_errors(form.nom) }}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form_label(form.prenom, 'Prénom', {'label_attr': {'class': 'form-label text-muted'}}) }}
+                        {{ form_widget(form.prenom, {
+                            'attr': {
+                                'class': 'form-control form-control-lg border-2 rounded-3 shadow-sm bg-white animate__animated animate__fadeInRight',
+                                'placeholder': 'Entrez le prénom de l\'individu',
+                                'style': 'background-color: #f5f7fa; border: 2px solid #ccc;'
+                            }
+                        }) }}
+                        {{ form_errors(form.prenom) }}
+                    </div>
+
+                    <div class="mb-3">
+                        {{ form_label(form.fonction, 'Nom de Fonction', {'label_attr': {'class': 'form-label text-muted'}}) }}
+                        {{ form_widget(form.fonction, {
+                            'attr': {
+                                'class': 'form-select form-select-lg border-2 rounded-3 shadow-sm bg-white animate__animated animate__fadeInUp'
+                            }
+                        }) }}
+                        {{ form_errors(form.fonction) }}
+                    </div>
+
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <button type="submit" class="btn btn-success text-white me-2 animate__animated animate__bounceIn">
+                        <i class="fas fa-check-circle"></i> Modifier
+                    </button>
+                    
+                    <button type="button" class="btn btn-outline-secondary animate__animated animate__bounceIn" data-bs-dismiss="modal" onclick="window.location.href='{{ path('individu_list') }}'">
+                        <i class="fas fa-times-circle me-2"></i> Annuler
+                    </button>
+                </div>
+                {{ form_end(form) }}
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript pour activer le modal -->
+    <script type="text/javascript">
+        window.onload = function() {
+            var modalElement = document.getElementById('modifyIndividuModal');
+            var modalInstance = new bootstrap.Modal(modalElement);
+            modalInstance.show();
+
+            modalElement.addEventListener('click', function(event) {
+                if (!event.target.closest('.modal-dialog')) {
+                    window.location.href = '{{ path('individu_list') }}';
+                }
+            });
+        };
+    </script>
+
+</div>
+{% endblock %}

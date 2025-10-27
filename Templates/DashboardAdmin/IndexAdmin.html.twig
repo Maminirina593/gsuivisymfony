@@ -1,0 +1,135 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Tableau de Bord Admin{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        .dashboard-container {
+            margin-top: 50rem;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            padding-top:70px;
+        }
+        .stat-card {
+            border-radius: 15px;
+            transition: all 0.3s ease;
+            border: none;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+        .stat-icon {
+            font-size: 2.5rem;
+            opacity: 0.8;
+        }
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+        }
+        .stat-label {
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            color: #6c757d;
+        }
+        .summary-card {
+            border-radius: 15px;
+            border: none;
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+        .total-projects {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+<div class="dashboard-container py-4">
+    <div class="row justify-content-center g-4">
+        <!-- Projets En Cours -->
+        <div class="col-lg-4 col-md-6">
+            <div class="stat-card bg-white p-4 h-100">
+                <div class="d-flex align-items-center">
+                    <div class="flex-grow-1">
+                        <div class="stat-label mb-2">PROJETS EN COURS</div>
+                        <div class="stat-value text-primary">{{ projetsEnCours }}</div>
+                    </div>
+                    <div class="ps-3">
+                        <i class="fas fa-sync-alt stat-icon text-primary"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Projets Terminés -->
+        <div class="col-lg-4 col-md-6">
+            <div class="stat-card bg-white p-4 h-100">
+                <div class="d-flex align-items-center">
+                    <div class="flex-grow-1">
+                        <div class="stat-label mb-2">PROJETS TERMINÉS</div>
+                        <div class="stat-value text-success">{{ projetsTermines }}</div>
+                    </div>
+                    <div class="ps-3">
+                        <i class="fas fa-check-circle stat-icon text-success"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Projets Livrés -->
+        <div class="col-lg-4 col-md-6">
+            <div class="stat-card bg-white p-4 h-100">
+                <div class="d-flex align-items-center">
+                    <div class="flex-grow-1">
+                        <div class="stat-label mb-2">PROJETS LIVRÉS</div>
+                        <div class="stat-value text-info">{{ projetsLivre }}</div>
+                    </div>
+                    <div class="ps-3">
+                        <i class="fas fa-truck stat-icon text-info"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Résumé -->
+    <div class="row justify-content-center mt-5">
+        <div class="col-lg-8">
+            <div class="summary-card p-5 text-center">
+                <h3 class="mb-4 text-muted">RÉSUMÉ GLOBAL</h3>
+                <div class="total-projects">
+                    <span class="me-2">Total projets:</span>
+                    <span class="badge bg-primary rounded-pill p-3">{{ totalProjets }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        // Animation au chargement
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.stat-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(20px)';
+                card.style.transitionDelay = `${index * 0.1}s`;
+                
+                setTimeout(() => {
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 100);
+            });
+        });
+    </script>
+{% endblock %}

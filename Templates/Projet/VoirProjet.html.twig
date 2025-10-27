@@ -1,0 +1,565 @@
+{% block stylesheets %}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        :root {
+            --primary: #4f46e5; /* Vibrant indigo */
+            --secondary: #7c3aed; /* Rich purple */
+            --success: #22c55e; /* Bright green */
+            --warning: #facc15; /* Warm yellow */
+            --danger: #ef4444; /* Vivid red */
+            --light: #f8fafc; /* Soft white */
+            --dark: #0f172a; /* Deep slate */
+            --accent: #e2e8f0; /* Light gray */
+            --glass: rgba(255, 255, 255, 0.8);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --card-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(135deg, #e2e8f0, #f1f5f9);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        .modal-xl {
+            max-width: 90%;
+            margin: 1rem auto;
+        }
+
+        .modal-content {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-radius: 1.5rem;
+            box-shadow: var(--card-shadow);
+            border: 1px solid var(--glass-border);
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-header {
+            padding: 1.5rem 2rem;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-top-left-radius: 1.5rem;
+            border-top-right-radius: 1.5rem;
+            border-bottom: none;
+        }
+
+        .modal-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+        }
+
+        .modal-header .btn-close {
+            background: none;
+            font-size: 1.25rem;
+            color: white;
+            opacity: 0.7;
+            transition: opacity 0.2s, transform 0.2s;
+        }
+
+        .modal-header .btn-close:hover {
+            opacity: 1;
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 2rem;
+        }
+
+        .container-main {
+            max-width: 100%;
+        }
+
+        .detail-card {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--card-shadow);
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .detail-item {
+            background: white;
+            border-radius: 0.75rem;
+            padding: 1.5rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .detail-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .detail-item h3 {
+            font-size: 1rem;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 600;
+        }
+
+        .detail-item .value {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .project-header {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin: 2rem 0 1.5rem;
+            position: relative;
+            padding-bottom: 0.75rem;
+        }
+
+        .project-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+            animation: grow 0.5s ease-out;
+        }
+
+        @keyframes grow {
+            from { width: 0; }
+            to { width: 80px; }
+        }
+
+        .tasks-section {
+            background: var(--glass);
+            backdrop-filter: blur(10px);
+            border-radius: 1rem;
+            padding: 2rem;
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--card-shadow);
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        .tasks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .task-card {
+            background: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--primary);
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: fadeIn 0.6s ease-out;
+            animation-fill-mode: backwards;
+        }
+
+        .task-card:nth-child(1) { animation-delay: 0.1s; }
+        .task-card:nth-child(2) { animation-delay: 0.2s; }
+        .task-card:nth-child(3) { animation-delay: 0.3s; }
+        .task-card:nth-child(4) { animation-delay: 0.4s; }
+
+        .task-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .task-header {
+            background: linear-gradient(90deg, #f0f4ff, #f9fafb);
+            padding: 1rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid var(--accent);
+        }
+
+        .task-number {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary);
+            background: rgba(79, 70, 229, 0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 1.5rem;
+        }
+
+        .task-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .task-body {
+            padding: 1.5rem;
+        }
+
+        .task-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .task-detail-item h4 {
+            font-size: 0.85rem;
+            color: #64748b;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .task-detail-item .value {
+            font-size: 1rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .executor-details {
+            background: #f8fafc;
+            border-radius: 0.5rem;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+
+        .executor-details h4 {
+            font-size: 0.95rem;
+            color: var(--primary);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .executor-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .executor-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        .executor-name {
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        .executor-type {
+            color: #64748b;
+            font-size: 0.85rem;
+        }
+
+        .status-badge {
+            padding: 0.5rem 1rem;
+            border-radius: 1.5rem;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: transform 0.2s;
+        }
+
+        .status-badge:hover {
+            transform: scale(1.05);
+        }
+
+        .progress-container {
+            height: 10px;
+            background: var(--accent);
+            border-radius: 5px;
+            overflow: hidden;
+            margin-top: 0.5rem;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.5s ease;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-primary {
+            background: red;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(177, 101, 2, 0.3);
+        }
+
+        .btn-outline-primary {
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            background: none;
+        }
+
+        .btn-outline-primary:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            .modal-xl {
+                max-width: 95%;
+            }
+
+            .modal-title {
+                font-size: 1.5rem;
+            }
+
+            .modal-body {
+                padding: 1.5rem;
+            }
+
+            .detail-card, .tasks-section {
+                padding: 1.5rem;
+            }
+
+            .tasks-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .details-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .project-header {
+                font-size: 1.25rem;
+            }
+
+            .task-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 0.75rem;
+            }
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+<!-- Modal -->
+<div class="modal fade" id="projectModal" tabindex="-1" aria-labelledby="projectModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-xl">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h1 class="modal-title" id="projectModalLabel">Détails du Projet - {{ projet.nomP|default('Projet sans nom') }}</h1>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="modal-body">
+                <div class="container-main">
+                    <!-- Section Détails Projet -->
+                    <div class="detail-card">
+                        <div class="details-grid">
+                            <div class="detail-item">
+                                <h3><i class="fas fa-project-diagram"></i> Nom du projet</h3>
+                                <div class="value">{{ projet.nomP|default('Projet sans nom') }}</div>
+                            </div>
+                            <div class="detail-item">
+                                <h3><i class="fas fa-align-left"></i> Description</h3>
+                                <div class="value">{{ projet.description|default('Aucune description disponible') }}</div>
+                            </div>
+                            <div class="detail-item">
+                                <h3><i class="fas fa-tags"></i> Catégorie</h3>
+                                <div class="value">{{ projet.categorie.libelleC|default('Non catégorisé') }}</div>
+                            </div>
+                            <div class="detail-item">
+                                <h3><i class="fas fa-hourglass-half"></i> Durée</h3>
+                                <div class="value">{{ projet.duree|default('N/A') }} jours</div>
+                            </div>
+                            <div class="detail-item">
+                                <h3><i class="fas fa-calendar-day"></i> Date de début</h3>
+                                <div class="value">{{ projet.dateDebut|date('d/m/Y')|default('N/A') }}</div>
+                            </div>
+                            <div class="detail-item">
+                                <h3><i class="fas fa-calendar-check"></i> Date de fin</h3>
+                                <div class="value">{{ projet.dateFin|date('d/m/Y')|default('N/A') }}</div>
+                            </div>
+                            <div class="detail-item">
+                                <h3><i class="fas fa-tasks"></i> Statut</h3>
+                                <div class="status-badge" style="background: {{ projet.statut.libelleS == 'Terminé' ? 'rgba(34, 197, 94, 0.15)' : 'rgba(250, 204, 21, 0.15)' }}; color: {{ projet.statut.libelleS == 'Terminé' ? '#15803d' : '#854d0e' }};">
+                                    <i class="fas {{ projet.statut.libelleS == 'Terminé' ? 'fa-check-circle' : 'fa-spinner fa-pulse' }}"></i>
+                                    {{ projet.statut.libelleS|default('En cours') }}
+                                </div>
+                            </div>
+                            <div class="detail-item">
+                                <h3><i class="fas fa-chart-line"></i> Avancement</h3>
+                                <div class="value">{{ projet.avancement|default(0) }}%</div>
+                                <div class="progress-container">
+                                    <div class="progress-bar" style="width: {{ projet.avancement|default(0) }}%"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Boutons d'action -->
+                        <div class="action-buttons border-top pt-3 mt-3">
+                            <a href="{{ path('projet_list') }}" class="btn btn-outline-primary">
+                                <i class="fas fa-arrow-left me-1"></i> Retour
+                            </a>
+                            <a href="{{ path('modifier_projet', {'id': projet.id}) }}" class="btn btn-primary ms-2">
+                                <i class="fas fa-edit me-1"></i> Modifier
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Section Tâches -->
+                    <div class="tasks-section">
+                        <h2 class="project-header">Tâches associées ({{ taches|length }})</h2>
+                        <div class="tasks-grid">
+                            {% for tache in taches %}
+                            <div class="task-card">
+                                <div class="task-header">
+                                    <div class="task-number">Tâche {{ loop.index }}</div>
+                                    <div class="task-title">{{ tache.nomT|default('Tâche sans nom') }}</div>
+                                </div>
+                                <div class="task-body">
+                                    <div class="task-details">
+                                        <div class="task-detail-item">
+                                            <h4><i class="fas fa-clock"></i> Dates</h4>
+                                            <div class="value">{{ tache.dateDebut|date('d/m/Y')|default('N/A') }} → {{ tache.dateFin|date('d/m/Y')|default('N/A') }}</div>
+                                        </div>
+                                        <div class="task-detail-item">
+                                            <h4><i class="fas fa-tasks"></i> Statut</h4>
+                                            <div class="status-badge" style="background: {{ tache.statut == 'terminé' ? 'rgba(34, 197, 94, 0.15)' : 'rgba(250, 204, 21, 0.15)' }}; color: {{ tache.statut == 'terminé' ? '#15803d' : '#854d0e' }};">
+                                                <i class="fas {{ tache.statut == 'terminé' ? 'fa-check-circle' : 'fa-spinner fa-pulse' }}"></i>
+                                                {{ tache.statut|replace({'_': ' '})|title|default('En cours') }}
+                                            </div>
+                                        </div>
+                                        <div class="task-detail-item">
+                                            <h4><i class="fas fa-chart-line"></i> Avancement</h4>
+                                            <div class="value">{{ tache.avancement|default(0) }}%</div>
+                                            <div class="progress-container">
+                                                <div class="progress-bar" style="width: {{ tache.avancement|default(0) }}%"></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="executor-details">
+                                        <h4><i class="fas fa-users"></i> Exécution</h4>
+                                        <div class="executor-info">
+                                            <div class="executor-avatar">
+                                                {% if tache.execution.value == 'equipe' %}
+                                                    <i class="fas fa-users"></i>
+                                                {% else %}
+                                                    {{ tache.individus.first.nom|default('N/A')|slice(0,1) }}{{ tache.individus.first.prenom|default('')|slice(0,1) }}
+                                                {% endif %}
+                                            </div>
+                                            <div>
+                                                <div class="executor-name">
+                                                    {% if tache.execution.value == 'equipe' %}
+                                                        {{ tache.equipe.nomEquipe|default('N/A') }}
+                                                    {% else %}
+                                                        {{ tache.individus.first.nom|default('N/A') }} {{ tache.individus.first.prenom|default('') }}
+                                                    {% endif %}
+                                                </div>
+                                                <div class="executor-type">{{ tache.execution.value|capitalize|default('N/A') }}</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="task-details" style="margin-top: 1rem;">
+                                        <div class="task-detail-item">
+                                            <h4><i class="fas fa-sitemap"></i> Direction</h4>
+                                            <div class="value">{{ tache.direction.nomDirection|default('N/A') }}</div>
+                                        </div>
+                                        <div class="task-detail-item">
+                                            <h4><i class="fas fa-puzzle-piece"></i> Type</h4>
+                                            <div class="value">{{ tache.direction.typeDirection|capitalize|default('N/A') }}</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            {% else %}
+                            <div class="alert alert-info text-center py-3 rounded">
+                                <i class="fas fa-info-circle me-1"></i> Aucune tâche trouvée
+                            </div>
+                            {% endfor %}
+                        </div>
+                        <div class="footer">
+                            <a href="{{ path('projet_pdf_detail', {'id': projet.id}) }}" class="btn btn-primary">
+                                <i class="fas fa-file-pdf"></i> Exporter en PDF
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Include Bootstrap JS for modal functionality -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    // Animation de la barre de progression au chargement
+    document.addEventListener('DOMContentLoaded', function() {
+        const progressBars = document.querySelectorAll('.progress-bar');
+        progressBars.forEach(bar => {
+            const width = bar.style.width;
+            bar.style.width = '0';
+            setTimeout(() => {
+                bar.style.width = width;
+            }, 300);
+        });
+    });
+</script>
+{% endblock %}

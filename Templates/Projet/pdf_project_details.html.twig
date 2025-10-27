@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Fiche de Suivi - {{ projet.nomP|default('Projet sans nom') }}</title>
+    <style>
+        @page {
+            size: A4 portrait;
+            margin: 20mm 18mm;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Helvetica', 'Arial', sans-serif;
+            color: #333;
+            background-color: #fff;
+            line-height: 1.5;
+            font-size: 10pt;
+        }
+
+        .document-container {
+            max-width: 180mm;
+            margin: 0 auto;
+            padding: 0;
+            background: white;
+        }
+
+        .header-container {
+            text-align: center;
+            margin-bottom: 15mm;
+            padding-bottom: 5mm;
+            border-bottom: 2pt solid #333;
+            page-break-after: avoid;
+        }
+
+        .header-container h1 {
+            font-size: 13pt;
+            font-weight: bold;
+            margin-bottom: 4pt;
+            text-transform: uppercase;
+        }
+
+        .header-container .motto {
+            font-size: 9pt;
+            font-style: italic;
+            margin-bottom: 8pt;
+        }
+
+        .header-container .hierarchy {
+            font-size: 9pt;
+            margin-bottom: 4pt;
+        }
+
+        .header-container .hierarchy-main {
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        .header-container .hierarchy-sub {
+            font-style: italic;
+        }
+
+        .main-title {
+            text-align: center;
+            font-size: 15pt;
+            font-weight: bold;
+            margin: 10mm 0 10mm 0;
+            padding-bottom: 4pt;
+            border-bottom: 2pt solid #555;
+            text-transform: uppercase;
+            page-break-after: avoid;
+        }
+
+        .detail-card {
+            margin-bottom: 15mm;
+            padding: 6mm;
+            border: 1px solid #ccc;
+            border-radius: 4pt;
+            background: #fff;
+            page-break-inside: avoid;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6mm;
+        }
+
+        .detail-item {
+            padding: 2mm 0;
+        }
+
+        .detail-item h3 {
+            font-size: 10pt;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 3pt;
+            text-transform: lowercase;
+        }
+
+        .detail-item .value {
+            font-size: 10pt;
+            color: #555;
+        }
+
+        .status-badge {
+            padding: 3px 8px;
+            border: 1px solid #555;
+            border-radius: 4pt;
+            font-size: 9pt;
+            font-weight: bold;
+            display: inline-block;
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        .progress-container {
+            height: 8pt;
+            background: #eee;
+            border: 1px solid #ccc;
+            border-radius: 4pt;
+            overflow: hidden;
+            margin-top: 3mm;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: #555;
+        }
+
+        .tasks-section {
+            margin-top: 10mm;
+            padding: 6mm;
+            border: 1px solid #ccc;
+            border-radius: 4pt;
+            page-break-inside: avoid;
+        }
+
+        .project-header {
+            font-size: 11pt;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8mm;
+            padding-bottom: 4pt;
+            border-bottom: 2pt solid #555;
+            text-transform: uppercase;
+        }
+
+        .tasks-grid {
+            display: block;
+        }
+
+        .task-card {
+            margin-bottom: 8mm;
+            padding: 5mm;
+            border: 1px solid #ccc;
+            border-radius: 4pt;
+            background: #fff;
+            page-break-inside: avoid;
+        }
+
+        .task-header {
+            padding: 3mm;
+            border-bottom: 1px solid #ccc;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .task-number {
+            font-size: 9pt;
+            font-weight: bold;
+            padding: 3px 8px;
+            border: 1px solid #555;
+            border-radius: 4pt;
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        .task-title {
+            font-size: 11pt;
+            font-weight: bold;
+            color: #333;
+            text-transform: uppercase;
+        }
+
+        .task-body {
+            padding: 4mm 0;
+        }
+
+        .task-details {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6mm;
+            margin-bottom: 4mm;
+        }
+
+        .task-detail-item h4 {
+            font-size: 10pt;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 3pt;
+            text-transform: lowercase;
+        }
+
+        .task-detail-item .value {
+            font-size: 10pt;
+            color: #555;
+        }
+
+        .complexity-badge {
+            padding: 3px 8px;
+            border: 1px solid #555;
+            border-radius: 4pt;
+            font-size: 9pt;
+            font-weight: bold;
+            display: inline-block;
+            background: #f5f5f5;
+            color: #333;
+        }
+
+        .executor-details {
+            padding: 4mm 0;
+            margin-top: 4mm;
+        }
+
+        .executor-details h4 {
+            font-size: 10pt;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 3pt;
+            text-transform: lowercase;
+        }
+
+        .executor-info {
+            font-size: 10pt;
+            color: #555;
+        }
+
+        .executor-name {
+            font-weight: bold;
+        }
+
+        .executor-type {
+            font-size: 9pt;
+            font-style: italic;
+            color: #666;
+        }
+
+        .footer {
+            margin-top: 15mm;
+            text-align: center;
+            font-size: 9pt;
+            color: #555;
+            padding-top: 5mm;
+            border-top: 1px solid #ccc;
+            page-break-inside: avoid;
+        }
+
+        @media print {
+            body {
+                margin: 0;
+                padding: 0;
+            }
+
+            .document-container {
+                box-shadow: none;
+                padding: 0;
+            }
+
+            .task-card, .detail-card, .tasks-section {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="document-container">
+        <div class="header-container">
+            <h1>REPOBLIKAN'I MADAGASIKARA</h1>
+            <div class="motto">Tanindrazana - Fahafahana - Fandrosoana</div>
+            <div class="hierarchy hierarchy-main">MINISTÈRE DE L'ÉCONOMIE ET DES FINANCES</div>
+            <div class="hierarchy hierarchy-sub">SECRÉTARIAT GÉNÉRAL</div>
+            <div class="hierarchy hierarchy-main">DIRECTION GÉNÉRALE DES IMPÔTS</div>
+            <div class="hierarchy hierarchy-sub">SERVICE DU SYSTÈME D'INFORMATION FISCAL</div>
+        </div>
+
+        <h1 class="main-title">FICHE DE SUIVI DU PROJET</h1>
+
+        <!-- Section Détails du Projet -->
+        <div class="detail-card">
+            <div class="details-grid">
+                <div class="detail-item">
+                    <h3>nom du projet</h3>
+                    <div class="value">{{ projet.nomP|default('Projet sans nom') }}</div>
+                </div>
+                <div class="detail-item">
+                    <h3>catégorie</h3>
+                    <div class="value">{{ projet.categorie.libelleC|default('Non catégorisé') }}</div>
+                </div>
+                <div class="detail-item">
+                    <h3>durée</h3>
+                    <div class="value">{{ projet.duree|default('N/A') }} jours</div>
+                </div>
+                <div class="detail-item">
+                    <h3>date de début</h3>
+                    <div class="value">{{ projet.dateDebut|date('d/m/Y')|default('N/A') }}</div>
+                </div>
+                <div class="detail-item">
+                    <h3>date de fin</h3>
+                    <div class="value">{{ projet.dateFin|date('d/m/Y')|default('N/A') }}</div>
+                </div>
+                <div class="detail-item">
+                    <h3>statut</h3>
+                    <div class="status-badge">{{ projet.statut.libelleS|default('En cours') }}</div>
+                </div>
+                <div class="detail-item">
+                    <h3>avancement</h3>
+                    <div class="value">{{ projet.avancement|default(0) }}%</div>
+                    <div class="progress-container">
+                        <div class="progress-bar" style="width: {{ projet.avancement|default(0) }}%"></div>
+                    </div>
+                </div>
+                <div class="detail-item" style="grid-column: span 2;">
+                    <h3>description</h3>
+                    <div class="value">{{ projet.description|default('Aucune description disponible') }}</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Section Tâches -->
+        <div class="tasks-section">
+            <h2 class="project-header">Tâches associées ({{ taches|length }})</h2>
+            <div class="tasks-grid">
+                {% for tache in taches %}
+                    <div class="task-card">
+                        <div class="task-header">
+                            <div class="task-number">Tâche {{ loop.index }}</div>
+                            <div class="task-title">{{ tache.nomT|default('Tâche sans nom') }}</div>
+                        </div>
+                        <div class="task-body">
+                            <div class="task-details">
+                                <div class="task-detail-item">
+                                    <h4>durée</h4>
+                                    <div class="value">{{ tache.duree|default('N/A') }} jours</div>
+                                </div>
+                                <div class="task-detail-item">
+                                    <h4>date de début</h4>
+                                    <div class="value">{{ tache.dateDebut|date('d/m/Y')|default('N/A') }}</div>
+                                </div>
+                                <div class="task-detail-item">
+                                    <h4>date de fin</h4>
+                                    <div class="value">{{ tache.dateFin|date('d/m/Y')|default('N/A') }}</div>
+                                </div>
+                                <div class="task-detail-item">
+                                    <h4>statut</h4>
+                                    <div class="status-badge">{{ tache.statut|replace({'_': ' '})|title|default('En cours') }}</div>
+                                </div>
+                                <div class="task-detail-item">
+                                    <h4>complexité</h4>
+                                    <div class="complexity-badge">{{ tache.complexite|capitalize|default('Moyenne') }}</div>
+                                </div>
+                                <div class="task-detail-item">
+                                    <h4>avancement</h4>
+                                    <div class="value">{{ tache.avancement|default(0) }}%</div>
+                                    <div class="progress-container">
+                                        <div class="progress-bar" style="width: {{ tache.avancement|default(0) }}%"></div>
+                                    </div>
+                                </div>
+                                <div class="task-detail-item">
+                                    <h4>nom direction</h4>
+                                    <div class="value">{{ tache.direction.nomDirection|default('N/A') }}</div>
+                                </div>
+                                <div class="task-detail-item">
+                                    <h4>type direction</h4>
+                                    <div class="value">{{ tache.direction.typeDirection|capitalize|default('N/A') }}</div>
+                                </div>
+                            </div>
+                            <div class="executor-details">
+                                <h4>exécution</h4>
+                                <div class="executor-info">
+                                    <div class="executor-name">
+                                        {% if tache.execution.value == 'equipe' %}
+                                            {{ tache.equipe.nomEquipe|default('N/A') }}
+                                        {% else %}
+                                            {{ tache.individus.first.nom|default('N/A') }} {{ tache.individus.first.prenom|default('') }}
+                                        {% endif %}
+                                    </div>
+                                    <div class="executor-type">{{ tache.execution.value|capitalize|default('N/A') }}</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="no-tasks" style="text-align: center; padding: 6mm; font-size: 10pt; font-style: italic; border: 1px solid #ccc; border-radius: 4pt; background: #f5f5f5;">
+                        Aucune tâche trouvée
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <div class="footer">
+            © {{ "now"|date("Y") }} Ministère de l'Économie et des Finances - Direction Générale des Impôts<br>
+            Service du Système d'Information Fiscal<br>
+            Généré le {{ "now"|date("d/m/Y") }}
+        </div>
+    </div>
+</body>
+</html>

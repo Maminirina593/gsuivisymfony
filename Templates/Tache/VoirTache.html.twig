@@ -1,0 +1,177 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détails de la Tâche{% endblock %}
+
+{% block body %}
+    <div class="container mt-5" style="padding-top: 30px; max-width: 100%; padding-left: 320px; padding-right: 100px;">
+        <h1 class="text-center mb-5" style="
+            font-size: 2.7em;
+            font-weight: 600;
+            color: #333;
+            text-shadow: 0 2px 4px rgba(32, 32, 32, 0.1);
+            letter-spacing: 1px;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            position: relative;
+            display: block;
+            margin: 0 auto;
+            padding-bottom: 10px;
+            margin-bottom: 60px;
+            margin-top: 10px;
+        ">
+            Détails de la Tâche
+            <span style="
+                position: absolute;
+                bottom: 0;
+                left: 50%;
+                transform: translateX(-50%);
+                width: 50%;
+                height: 3px;
+                background: linear-gradient(90deg, #667eea, #764ba2);
+                border-radius: 2px;
+                animation: underlineAnimation 3s linear infinite alternate;
+            "></span>
+        </h1>
+
+        <style>
+            @keyframes underlineAnimation {
+                0% { width: 50%; }
+                100% { width: 80%; }
+            }
+            
+            .info-card {
+                background: rgba(255, 255, 255, 0.95);
+                border-radius: 15px;
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+                transition: transform 0.3s ease;
+            }
+            
+            .info-card:hover {
+                transform: translateY(-5px);
+            }
+            
+            .status-badge {
+                padding: 8px 20px;
+                border-radius: 25px;
+                font-weight: 500;
+                transition: all 0.3s ease;
+            }
+            
+            .progress-bar-custom {
+                height: 25px;
+                border-radius: 12px;
+                background: linear-gradient(90deg, #667eea, #764ba2);
+                position: relative;
+                overflow: hidden;
+            }
+            
+            .progress-bar-custom::after {
+                content: '';
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                background: linear-gradient(45deg, transparent 25%, rgba(255,255,255,0.3) 50%, transparent 75%);
+                background-size: 40px 40px;
+                animation: progressShine 2s infinite linear;
+            }
+        </style>
+
+        <div class="card shadow-sm info-card" style="width: 100%;">
+            <div class="card-body p-4">
+                <div class="row">
+                    <!-- Colonne Gauche -->
+                    <div class="col-md-6">
+                        <div class="mb-4">
+                            <p><strong>Projet:</strong> {{ tache.projet ? tache.projet.nomP : '-' }}</p>
+                            <p><strong>Nom:</strong> {{ tache.nomT|default('-') }}</p>
+                            <p><strong>Durée:</strong> {{ tache.duree ? tache.duree ~ ' jour(s)' : '-' }}</p>
+                            <p><strong>Dates:</strong> 
+                                {{ tache.dateDebut|date('d/m/Y') }} - {{ tache.dateFin|date('d/m/Y') }}
+                            </p>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <p><strong>Direction:</strong></p>
+                            <p class="ms-3">
+                                {{ tache.direction.typeDirection|capitalize }}<br>
+                                {{ tache.direction.nomDirection }}
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Colonne Droite -->
+                    <div class="col-md-6">
+                        <div class="mb-4">
+                            <p><strong>Exécution:</strong></p>
+                            <p class="ms-3">
+                                {{ tache.execution.value|capitalize }}<br>
+                                {% if tache.execution.value == 'equipe' %}
+                                    {{ tache.equipe.nomEquipe }}
+                                {% else %}
+                                    {{ tache.individus.first.nom }} {{ tache.individus.first.prenom }}
+                                {% endif %}
+                            </p>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <p><strong>Statut:</strong></p>
+                            <span class="status-badge" style="
+                                background-color: {{ tache.statut == 'terminé' ? '#e6f4ea' : '#fff4e6' }};
+                                color: {{ tache.statut == 'terminé' ? '#137333' : '#734c00' }};
+                            ">
+                                {{ tache.statut|replace({'_': ' '})|title }}
+                            </span>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <p><strong>Complexité:</strong> {{ tache.complexite|capitalize }}</p>
+                            <p><strong>Avancement:</strong></p>
+                            <div class="progress progress-bar-custom mt-2">
+                                <div class="progress-bar" style="width: {{ tache.avancement }}%">
+                                    {{ tache.avancement }}%
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Boutons d'action -->
+                <div class="mt-4 d-flex gap-3">
+                    <a href="{{ path('tache_list') }}" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left me-2"></i>Retour
+                    </a>
+                   
+                </div>
+            </div>
+        </div>
+
+
+    <style>
+        @keyframes progressShine {
+            0% { background-position: -40px 0; }
+            100% { background-position: 40px 0; }
+        }
+        
+        .bg-gradient-danger {
+            background: linear-gradient(135deg, #ef4444, #b91c1c);
+        }
+        
+        .btn-secondary {
+            background: linear-gradient(135deg, #6b7280, #4b5563);
+            color: white;
+            border: none;
+        }
+        
+        .btn-warning {
+            background: linear-gradient(135deg, #facc15, #eab308);
+            color: #1a1a1a;
+            border: none;
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            border: none;
+        }
+    </style>
+{% endblock %}

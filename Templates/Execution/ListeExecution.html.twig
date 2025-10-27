@@ -1,0 +1,104 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Liste des Exécutions{% endblock %}
+
+{% block body %}
+<div class="container mt-5" style="margin-top: 30px; padding-top:30px; padding-left: 170px; padding-right: 100px;">
+    <h1 class="text-center mb-4" style="text-decoration: underline;">Liste des Exécutions</h1>
+    <div class="d-flex justify-content-start mt-1 mb-3">
+        <a href="{{ path('execution_add') }}" class="btn btn-lg" style="background: linear-gradient(135deg, #d3d3d3, #a9a9a9); color: #fff;">
+            <i class="fas fa-plus-circle"></i> Ajouter Mode d'execution
+        </a>
+    </div>
+
+    <div class="card shadow-sm" style="width: 100%; margin-bottom: 50px;">
+        <div class="card-body p-4">
+            <div class="table-responsive">
+                <table class="table table-hover table-bordered" style="width: 100%;">
+                    <thead style="background-color: #a9d9de; color: #000;">
+                        <tr>
+                            <th class="text-center" style="background-color: #76aaaa; color: #fff;">ID</th>
+                            <th class="text-center" style="background-color: #76aaaa; color: #fff;">Mode d'Exécution</th>
+                            <th class="text-center" style="background-color: #76aaaa; color: #fff;">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for execution in executions %}
+                            <tr>
+                                <td class="text-center">{{ execution.id }}</td>
+                                <td class="text-center">{{ execution.ModeE }}</td>
+                                <td class="text-center">
+                                    <div class="d-flex justify-content-center gap-2">
+                                        <a href="{{ path('execution_view', {'id': execution.id}) }}" class="btn btn-info btn-sm">
+                                            <i class="fas fa-eye"></i> Voir
+                                        </a>
+                                        <a href="{{ path('execution_edit', {'id': execution.id}) }}" class="btn btn-warning btn-sm">
+                                            <i class="fas fa-edit"></i> Modifier
+                                        </a>
+                                        <button type="button" class="btn btn-danger btn-sm" data-bs-toggle="modal" data-bs-target="#deleteExecutionModal{{ execution.id }}">
+                                            <i class="fas fa-trash-alt"></i> Supprimer
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        {% else %}
+                            <tr>
+                                <td colspan="4" class="text-center">Aucune exécution disponible.</td>
+                            </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pagination -->
+    <div class="d-flex justify-content-center mt-4">
+        <nav>
+            <ul class="pagination">
+                <li class="page-item {% if executions.currentPageNumber == 1 %}disabled{% endif %}">
+                    <a class="page-link" href="{{ path('execution_list', {'page': executions.currentPageNumber - 1}) }}" aria-label="Previous">
+                        <span aria-hidden="true">&laquo;</span>
+                    </a>
+                </li>
+
+                {% for page in 1..executions.pageCount %}
+                    <li class="page-item {% if page == executions.currentPageNumber %}active{% endif %}">
+                        <a class="page-link" href="{{ path('execution_list', {'page': page}) }}">{{ page }}</a>
+                    </li>
+                {% endfor %}
+
+                <li class="page-item {% if executions.currentPageNumber == executions.pageCount %}disabled{% endif %}">
+                    <a class="page-link" href="{{ path('execution_list', {'page': executions.currentPageNumber + 1}) }}" aria-label="Next">
+                        <span aria-hidden="true">&raquo;</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+</div>
+
+<!-- Modal de confirmation de suppression -->
+{% for execution in executions %}
+<div class="modal fade" id="deleteExecutionModal{{ execution.id }}" tabindex="-1" aria-labelledby="deleteExecutionModalLabel{{ execution.id }}" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="deleteExecutionModalLabel{{ execution.id }}">Confirmation de Suppression</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Êtes-vous sûr de vouloir supprimer cette exécution ?</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+                <form action="{{ path('execution_delete', {id: execution.id}) }}" method="POST" class="d-inline">
+                    <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ execution.id) }}">
+                    <button type="submit" class="btn btn-danger">Supprimer</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endfor %}
+{% endblock %}

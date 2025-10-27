@@ -1,0 +1,199 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+ 
+<div class="container mt-5" style="max-width: 80%; margin-left: 8cm; height: 1px;">
+   <h1 class="text-center mb-8 mt-8" style="text-decoration: underline; font-size: 2.5rem;">Ajouter une Tâche</h1>
+
+    {{ form_start(form, {'attr': {'class': 'card shadow-lg p-4'}}) }}
+
+    <div class="row g-4">
+        <!-- Nom du Projet -->
+        <div class="col-md-6">
+            {{ form_label(form.projet, 'Nom du Projet :', {'label_attr': {'class': 'form-label'}}) }}
+            {{ form_widget(form.projet, {'attr': {'class': 'form-select'}}) }}
+            {{ form_errors(form.projet) }}
+        </div>
+
+        <!-- Nom de la Tâche -->
+        <div class="col-md-6">
+            {{ form_label(form.nomT, 'Nom de la Tâche :', {'label_attr': {'class': 'form-label'}}) }}
+            {{ form_widget(form.nomT, {'attr': {'class': 'form-control', 'placeholder': 'Nom de la tâche'}}) }}
+            {{ form_errors(form.nomT) }}
+        </div>
+
+        <!-- Durée -->
+        <div class="col-md-4">
+            {{ form_label(form.duree, 'Durée (en jours) :', {'label_attr': {'class': 'form-label'}}) }}
+            {{ form_widget(form.duree, {'attr': {'class': 'form-control', 'min': '1'}}) }}
+            {{ form_errors(form.duree) }}
+        </div>
+
+        <!-- Date de Début -->
+        <div class="col-md-4">
+            {{ form_label(form.dateDebut, 'Date de Début :', {'label_attr': {'class': 'form-label'}}) }}
+            {{ form_widget(form.dateDebut, {'attr': {'class': 'form-control'}}) }}
+            {{ form_errors(form.dateDebut) }}
+        </div>
+
+        <!-- Date de Fin -->
+        <div class="col-md-4">
+            {{ form_label(form.dateFin, 'Date de Fin :', {'label_attr': {'class': 'form-label'}}) }}
+            {{ form_widget(form.dateFin, {'attr': {'class': 'form-control'}}) }}
+            {{ form_errors(form.dateFin) }}
+        </div>
+
+        <!-- Type de Direction -->
+        <div class="col-md-6">
+            {{ form_label(form.typeDirectionFilter, 'Type de Direction :', {'label_attr': {'class': 'form-label'}}) }}
+            <div class="form-check">
+                {% for child in form.typeDirectionFilter %}
+                    <div class="form-check">
+                        {{ form_widget(child, {'attr': {'class': 'form-check-input'}}) }}
+                        {{ form_label(child, null, {'label_attr': {'class': 'form-check-label'}}) }}
+                    </div>
+                {% endfor %}
+            </div>
+            {{ form_errors(form.typeDirectionFilter) }}
+        </div>
+
+        <!-- Direction -->
+        <div class="col-md-6">
+            {{ form_label(form.direction, 'Nom de la Direction :', {'label_attr': {'class': 'form-label'}}) }}
+            {{ form_widget(form.direction, {'attr': {'class': 'form-select'}}) }}
+            {{ form_errors(form.direction) }}
+        </div>
+
+        <!-- Exécution -->
+        <div class="col-md-6">
+            {{ form_label(form.execution, 'Exécution :', {'label_attr': {'class': 'form-label'}}) }}
+            <div class="form-check">
+                {% for child in form.execution %}
+                    <div class="form-check">
+                        {{ form_widget(child, {'attr': {'class': 'form-check-input'}}) }}
+                        {{ form_label(child, null, {'label_attr': {'class': 'form-check-label'}}) }}
+                    </div>
+                {% endfor %}
+            </div>
+            {{ form_errors(form.execution) }}
+        </div>
+
+        <!-- Exécuteur Dynamique -->
+        <div class="col-md-6">
+            {{ form_label(form.executor, 'Exécuteur :', {'label_attr': {'class': 'form-label'}}) }}
+            {{ form_widget(form.executor, {'attr': {'class': 'form-select'}}) }}
+            {{ form_errors(form.executor) }}
+        </div>
+
+        <!-- Statut -->
+        <div class="col-md-6">
+            {{ form_label(form.statut, 'Statut :', {'label_attr': {'class': 'form-label'}}) }}
+            {{ form_widget(form.statut, {'attr': {'class': 'form-select'}}) }}
+            {{ form_errors(form.statut) }}
+        </div>
+
+        <!-- Complexité -->
+        <div class="col-md-6">
+            {{ form_label(form.complexite, 'Complexité :', {'label_attr': {'class': 'form-label'}}) }}
+            {{ form_widget(form.complexite, {'attr': {'class': 'form-select'}}) }}
+            {{ form_errors(form.complexite) }}
+        </div>
+
+        <!-- Avancement -->
+        <div class="col-md-6">
+            {{ form_label(form.avancement, 'Avancement (%) :', {'label_attr': {'class': 'form-label'}}) }}
+            {{ form_widget(form.avancement, {'attr': {'class': 'form-range', 'oninput': 'this.nextElementSibling.value = this.value'}}) }}
+            <output>{{ form.avancement.vars.value ?? 0 }}</output>% 
+            {{ form_errors(form.avancement) }}
+        </div>
+    </div>
+
+    <div class="text-center mt-4">
+        <button type="submit" class="btn btn-success btn-lg"><i class="fas fa-save"></i> Enregistrer</button>
+        <a href="{{ path('tache_list') }}" class="btn btn-secondary btn-lg">Annuler</a>
+    </div>
+
+    {{ form_end(form) }}
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const directions = [
+        {% for direction in directions %}
+            {
+                id: {{ direction.id }},
+                nom: "{{ direction.nomDirection|escape('js') }}",
+                type: "{{ direction.typeDirection|escape('js') }}"
+            }{% if not loop.last %},{% endif %}
+        {% endfor %}
+    ];
+
+    const equipes = [
+        {% for equipe in equipes %}
+            {
+                id: {{ equipe.id }},
+                nom: "{{ equipe.nomEquipe|escape('js') }}"
+            }{% if not loop.last %},{% endif %}
+        {% endfor %}
+    ];
+
+    const individus = [
+        {% for individu in individus %}
+            {
+                id: {{ individu.id }},
+                nom: "{{ (individu.nom ~ ' ' ~ individu.prenom)|escape('js') }}"
+            }{% if not loop.last %},{% endif %}
+        {% endfor %}
+    ];
+
+    const typeDirectionRadios = document.querySelectorAll('input[name="{{ form.typeDirectionFilter.vars.full_name }}"]');
+    const directionSelect = document.getElementById('{{ form.direction.vars.id }}');
+
+    function filterDirections() {
+        const selectedType = document.querySelector('input[name="{{ form.typeDirectionFilter.vars.full_name }}"]:checked')?.value;
+        if (directionSelect && selectedType) {
+            directionSelect.innerHTML = '<option value="">Sélectionner une direction</option>';
+            const filteredDirections = directions.filter(d => d.type === selectedType);
+            filteredDirections.forEach(direction => {
+                const option = document.createElement('option');
+                option.value = direction.id;
+                option.text = direction.nom;
+                directionSelect.appendChild(option);
+            });
+        } else if (directionSelect) {
+            directionSelect.innerHTML = '<option value="">Sélectionner une direction</option>';
+        }
+    }
+
+    typeDirectionRadios.forEach(radio => {
+        radio.addEventListener('change', filterDirections);
+    });
+
+    const executionRadios = document.querySelectorAll('input[name="{{ form.execution.vars.full_name }}"]');
+    const executorSelect = document.getElementById('{{ form.executor.vars.id }}');
+
+    function updateExecutorOptions() {
+        const selectedExecution = document.querySelector('input[name="{{ form.execution.vars.full_name }}"]:checked')?.value;
+        if (executorSelect && selectedExecution) {
+            executorSelect.innerHTML = '<option value="">Sélectionner un exécuteur</option>';
+            const options = selectedExecution === 'equipe' ? equipes : individus;
+            options.forEach(item => {
+                const option = document.createElement('option');
+                option.value = item.id;
+                option.text = item.nom;
+                executorSelect.appendChild(option);
+            });
+        } else if (executorSelect) {
+            executorSelect.innerHTML = '<option value="">Sélectionner un exécuteur</option>';
+        }
+    }
+
+    executionRadios.forEach(radio => {
+        radio.addEventListener('change', updateExecutorOptions);
+    });
+
+    filterDirections();
+    updateExecutorOptions();
+});
+</script>
+{% endblock %}

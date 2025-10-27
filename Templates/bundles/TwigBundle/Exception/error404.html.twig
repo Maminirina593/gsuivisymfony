@@ -1,0 +1,129 @@
+{# templates/bundles/TwigBundle/Exception/error404.html.twig #}
+
+{% block body %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #ff6b6b;
+            --secondary-color: #4ecdc4;
+            --background-color: #ffffff;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: 'Poppins', sans-serif;
+            background: var(--background-color);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .error-container {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .error-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 2rem;
+            background: var(--background-color);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            animation: content-appear 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .error-code {
+            font-size: 8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .error-message {
+            font-size: 1.25rem;
+            max-width: 760px;
+            color: #6c757d;
+            line-height: 1.6;
+            margin-bottom: 0;
+            text-align: center;
+        }
+
+        .background-shapes div {
+            position: absolute;
+            background: rgba(78, 205, 196, 0.05);
+            border-radius: 50%;
+            animation: shape-float 20s infinite linear;
+        }
+
+        footer {
+            background: var(--background-color);
+            border-top: 1px solid rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        @keyframes content-appear {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes shape-float {
+            0% { transform: translateY(0) rotate(0deg); }
+            100% { transform: translateY(-100vh) rotate(360deg); }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="error-container">
+        <div class="background-shapes">
+            <div style="width: 300px; height: 300px; top: 20%; left: 10%;"></div>
+            <div style="width: 200px; height: 200px; top: 60%; right: 15%;"></div>
+        </div>
+
+        <div class="error-content">
+            <h1 class="error-code">404 Not Found</h1>
+            <p class="error-message">
+                Désolé, la page que vous cherchez semble introuvable.<br>
+                Elle a peut-être été déplacée ou n'existe plus.
+            </p>
+        </div>
+    </div>
+
+    <footer class="text-center py-4">
+        <p class="mb-0 small text-muted">&copy; {{ "now"|date("Y") }} MonSite - Tous droits réservés</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const shapes = document.querySelectorAll('.background-shapes div');
+            shapes.forEach(shape => {
+                shape.style.animationDuration = `${Math.random() * 20 + 10}s`;
+                shape.style.animationDelay = `${Math.random() * 5}s`;
+            });
+        });
+    </script>
+</body>
+</html>
+{% endblock %}

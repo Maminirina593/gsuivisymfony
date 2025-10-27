@@ -1,0 +1,28 @@
+parameters:
+    profiles_directory: '%kernel.project_dir%/public/uploads/profiles'
+services:
+    # Configuration par défaut pour les services
+    _defaults:
+        autowire: true      # Injection automatique des dépendances
+        autoconfigure: true # Enregistrement automatique des services
+        public: false       # Rend les services privés par défaut (meilleure sécurité)
+  
+
+    # Charger automatiquement les services de l'application
+    App\:
+        resource: '../src/'
+        exclude:
+            - '../src/DependencyInjection/'
+            - '../src/Entity/'
+            - '../src/Kernel.php'
+    
+    # Définir explicitement un service si nécessaire
+    App\Service\DateCalculatorService: ~
+
+    # Enregistrement du ProjetSubscriber comme service
+    App\EventSubscriber\ProjetSubscriber:
+        arguments:
+            $entityManager: '@doctrine.orm.entity_manager'
+            $security: '@security.helper'  # Si vous avez besoin de l'utilisateur courant
+        tags:
+            - { name: 'doctrine.event_subscriber' }

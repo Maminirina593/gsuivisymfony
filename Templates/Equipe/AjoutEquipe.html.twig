@@ -1,0 +1,89 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajouter une Équipe{% endblock %}
+
+{% block body %}
+<div class="container mt-5" style="padding-top: 50px;">
+
+    <!-- Modal d'ajout d'équipe -->
+    <div class="modal fade" id="addEquipeModal" tabindex="-1" aria-labelledby="addEquipeModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" style="max-width: 600px;">
+            <div class="modal-content shadow-lg rounded-4">
+                <div class="modal-header text-center border-0">
+                    <h3 class="modal-title text-primary fw-bold w-100" id="addEquipeModalLabel">
+                        Ajouter une Équipe
+                    </h3>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" onclick="window.location.href='{{ path('equipe_list') }}'"></button>
+                </div>
+                <div class="modal-body bg-light p-4" style="min-height: 250px;">
+                    {{ form_start(form, {'attr': {'class': 'needs-validation'}}) }}
+
+                    <!-- Champ Nom de l'Équipe -->
+                    <div class="mb-4">
+                        {{ form_label(form.nomEquipe, 'Nom de l\'Équipe', {'label_attr': {'class': 'form-label text-muted'}}) }}
+                        {{ form_widget(form.nomEquipe, {
+                            'attr': {
+                                'class': 'form-control form-control-lg border-2 rounded-3 shadow-sm bg-white',
+                                'placeholder': 'Saisissez le nom de l\'équipe',
+                                'style': 'background-color: #f5f7fa; border: 2px solid #007bff;'
+                            }
+                        }) }}
+                        {{ form_errors(form.nomEquipe) }}
+                    </div>
+
+                    <!-- Champ Chef d'Équipe -->
+                    <div class="mb-4">
+                        {{ form_label(form.chefEquipe, 'Chef d\'Équipe', {'label_attr': {'class': 'form-label text-muted'}}) }}
+                        {{ form_widget(form.chefEquipe, {
+                            'attr': {
+                                'class': 'form-control form-control-lg border-2 rounded-3 shadow-sm bg-white',
+                                'placeholder': 'Saisissez le chef d\'équipe',
+                                'style': 'background-color: #f5f7fa; border: 2px solid #007bff;'
+                            }
+                        }) }}
+                        {{ form_errors(form.chefEquipe) }}
+                    </div>
+
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <button type="submit" class="btn btn-success text-white me-2" style="width: 150px; transition: transform 0.2s;">
+                        <i class="fas fa-check-circle"></i> Ajouter
+                    </button>
+                    
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" onclick="window.location.href='{{ path('equipe_list') }}'" style="width: 150px; transition: transform 0.2s;">
+                        <i class="fas fa-times-circle me-2"></i> Annuler
+                    </button>
+                </div>
+                {{ form_end(form) }}
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript pour activer le modal -->
+    <script type="text/javascript">
+        window.onload = function() {
+            var modalElement = document.getElementById('addEquipeModal');
+            var modalInstance = new bootstrap.Modal(modalElement);
+            modalInstance.show();
+
+            // Ajouter un événement pour fermer la modale et rediriger lorsque l'on clique à l'extérieur
+            modalElement.addEventListener('click', function(event) {
+                if (!event.target.closest('.modal-dialog')) {
+                    window.location.href = '{{ path('equipe_list') }}';
+                }
+            });
+        };
+    </script>
+
+    <style>
+        .btn {
+            transition: transform 0.2s, background-color 0.3s;
+        }
+        .btn:hover {
+            transform: scale(1.05);
+            background-color: #0056b3; /* Couleur d'arrière-plan lors du survol */
+        }
+    </style>
+
+</div>
+{% endblock %}

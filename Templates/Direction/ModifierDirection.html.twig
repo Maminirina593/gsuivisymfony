@@ -1,0 +1,83 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier une Direction{% endblock %}
+
+{% block body %}
+<div class="container mt-5" style="padding-top: 100px;">
+
+    <!-- Modal de modification de direction -->
+    <div class="modal fade" id="editDirectionModal" tabindex="-1" aria-labelledby="editDirectionModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content shadow-lg rounded-4"> <!-- Ombre et arrondi -->
+                <div class="modal-header text-center border-0"> <!-- Centrage du titre et suppression de la bordure -->
+                    <h3 class="modal-title text-primary fw-bold w-100" id="editDirectionModalLabel" style="text-align: center;">
+                        Modifier une Direction
+                    </h3>
+                    <!-- Bouton "X" : redirection vers la liste -->
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" onclick="window.location.href='{{ path('liste_direction') }}'"></button>
+                </div>
+                <div class="modal-body bg-light p-4">
+
+                    {{ form_start(form, {'attr': {'class': 'needs-validation'}}) }}
+
+                    <!-- Champ Nom de la Direction -->
+                    <div class="mb-3">
+                        {{ form_label(form.nomDirection, 'Nom de la Direction', {'label_attr': {'class': 'form-label text-muted'}}) }}
+                        {{ form_widget(form.nomDirection, {
+                            'attr': {
+                                'class': 'form-control form-control-lg border-2 rounded-3 shadow-sm bg-white',
+                                'placeholder': 'Entrez le nom de la direction',
+                                'style': 'background-color: #f5f7fa; border: 2px solid #ccc;'
+                            }
+                        }) }}
+                        {{ form_errors(form.nomDirection) }}
+                    </div>
+
+                    <!-- Champ Type de Direction -->
+                    <div class="mb-3">
+                        {{ form_label(form.typeDirection, 'Type de Direction', {'label_attr': {'class': 'form-label text-muted'}}) }}
+                        {{ form_widget(form.typeDirection, {
+                            'attr': {
+                                'class': 'form-select form-select-lg border-2 rounded-3 shadow-sm bg-white'
+                            }
+                        }) }}
+                        {{ form_errors(form.typeDirection) }}
+                    </div>
+
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <!-- Bouton "Annuler" : redirection vers la liste -->
+                    <button type="button" class="btn btn-outline-secondary me-2" data-bs-dismiss="modal" onclick="window.location.href='{{ path('liste_direction') }}'">
+                        <i class="fas fa-times-circle me-2"></i> Annuler
+                    </button>
+                    
+                    <button type="submit" class="btn btn-success text-white">
+                        <i class="fas fa-check-circle"></i> Modifier
+                    </button>
+                </div>
+                {{ form_end(form) }}
+            </div>
+        </div>
+    </div>
+
+    <!-- Ouvrir le modal -->
+    <script type="text/javascript">
+        window.onload = function() {
+            var modalElement = document.getElementById('editDirectionModal');
+            var modalInstance = new bootstrap.Modal(modalElement);
+
+            // Ouvrir la modale à l'initialisation
+            modalInstance.show();
+
+            // Ajouter un événement pour fermer la modale et rediriger lorsque l'on clique à l'extérieur
+            modalElement.addEventListener('click', function(event) {
+                // Vérifier si l'événement de clic vient de l'extérieur de la modale
+                if (!event.target.closest('.modal-dialog')) {
+                    window.location.href = '{{ path('liste_direction') }}';
+                }
+            });
+        };
+    </script>
+
+</div>
+{% endblock %}

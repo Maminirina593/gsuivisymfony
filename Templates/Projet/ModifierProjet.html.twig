@@ -1,0 +1,185 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier un Projet{% endblock %}
+
+{% block body %}
+<div class="container mt-5" style="padding-top: 50px;">
+
+    <!-- Modal de modification de projet -->
+    <div class="modal fade" id="editProjectModal" tabindex="-1" aria-labelledby="editProjectModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" style="max-width: 800px;">
+            <div class="modal-content shadow-lg rounded-4">
+                <div class="modal-header text-center border-0">
+                    <h3 class="modal-title text-primary fw-bold w-100" id="editProjectModalLabel">
+                        Modifier un Projet
+                    </h3>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" onclick="window.location.href='{{ path('projet_list') }}'"></button>
+                </div>
+                <div class="modal-body bg-light p-4" style="min-height: 450px;">
+                    {{ form_start(form, {'attr': {'class': 'needs-validation'}}) }}
+
+                    <!-- Champ Nom du Projet -->
+                    <div class="mb-3">
+                        {{ form_label(form.nomP, 'Nom du Projet', {'label_attr': {'class': 'form-label text-muted'}}) }}
+                        {{ form_widget(form.nomP, {
+                            'attr': {
+                                'class': 'form-control form-control-lg border-2 rounded-3 shadow-sm bg-white',
+                                'placeholder': 'Saisissez le nom du projet',
+                                'style': 'background-color: #f5f7fa; border: 2px solid #007bff;'
+                            }
+                        }) }}
+                        {{ form_errors(form.nomP) }}
+                    </div>
+
+                    <!-- Champ Description -->
+                    <div class="mb-3">
+                        {{ form_label(form.description, 'Description', {'label_attr': {'class': 'form-label text-muted'}}) }}
+                        {{ form_widget(form.description, {
+                            'attr': {
+                                'class': 'form-control form-control-lg border-2 rounded-3 shadow-sm bg-white',
+                                'placeholder': 'Saisissez une description du projet',
+                                'style': 'background-color: #f5f7fa; border: 2px solid #007bff;'
+                            }
+                        }) }}
+                        {{ form_errors(form.description) }}
+                    </div>
+
+                    <!-- Champ Durée en Jours -->
+                    <div class="mb-3">
+                        {{ form_label(form.duree, 'Durée en Jours', {'label_attr': {'class': 'form-label text-muted'}}) }}
+                        {{ form_widget(form.duree, {
+                            'attr': {
+                                'class': 'form-control form-control-lg border-2 rounded-3 shadow-sm bg-white',
+                                'placeholder': 'Saisissez la durée en jours',
+                                'style': 'background-color: #f5f7fa; border: 2px solid #007bff;',
+                                'id': 'dureeInput'
+                            }
+                        }) }}
+                        {{ form_errors(form.duree) }}
+                    </div>
+
+                    <!-- Champs Date de Début et Date de Fin -->
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            {{ form_label(form.dateDebut, 'Date de Début', {'label_attr': {'class': 'form-label text-muted'}}) }}
+                            {{ form_widget(form.dateDebut, {
+                                'attr': {
+                                    'class': 'form-control form-control-lg border-2 rounded-3 shadow-sm bg-white',
+                                    'style': 'background-color: #f5f7fa; border: 2px solid #007bff;',
+                                    'id': 'dateDebutInput'
+                                }
+                            }) }}
+                            {{ form_errors(form.dateDebut) }}
+                        </div>
+                        <div class="col-md-6">
+                            {{ form_label(form.dateFin, 'Date de Fin', {'label_attr': {'class': 'form-label text-muted'}}) }}
+                            {{ form_widget(form.dateFin, {
+                                'attr': {
+                                    'class': 'form-control form-control-lg border-2 rounded-3 shadow-sm bg-white',
+                                    'style': 'background-color: #f5f7fa; border: 2px solid #007bff;',
+                                    'id': 'dateFinInput',
+                                    
+                                }
+                            }) }}
+                            {{ form_errors(form.dateFin) }}
+                        </div>
+                    </div>
+
+                    <!-- Champ Statut -->
+                    <div class="mb-3">
+                        {{ form_label(form.statut, 'Statut', {'label_attr': {'class': 'form-label text-muted'}}) }}
+                        {{ form_widget(form.statut, {
+                            'attr': {
+                                'class': 'form-control form-control-lg border-2 rounded-3 shadow-sm bg-white',
+                                'style': 'background-color: #f5f7fa; border: 2px solid #007bff;'
+                            }
+                        }) }}
+                        {{ form_errors(form.statut) }}
+                    </div>
+
+                    <!-- Champ Catégorie -->
+                    <div class="mb-3">
+                        {{ form_label(form.categorie, 'Catégorie', {'label_attr': {'class': 'form-label text-muted'}}) }}
+                        {{ form_widget(form.categorie, {
+                            'attr': {
+                                'class': 'form-control form-control-lg border-2 rounded-3 shadow-sm bg-white',
+                                'style': 'background-color: #f5f7fa; border: 2px solid #007bff;'
+                            }
+                        }) }}
+                        {{ form_errors(form.categorie) }}
+                    </div>
+
+                    <!-- Champ Avancement -->
+                    <div class="mb-3">
+                        {{ form_label(form.avancement, 'Avancement (%)', {'label_attr': {'class': 'form-label text-muted'}}) }}
+                        {{ form_widget(form.avancement, {
+                            'attr': {
+                                'class': 'form-control form-control-lg border-2 rounded-3 shadow-sm bg-white',
+                                'placeholder': 'Ex: 50',
+                                'style': 'background-color: #f5f7fa; border: 2px solid #007bff;'
+                            }
+                        }) }}
+                        {{ form_errors(form.avancement) }}
+
+                        <!-- Affichage du pourcentage -->
+                        <div class="progress mt-2">
+                            <div class="progress-bar" role="progressbar" style="width: {{ form.avancement.vars.value }}%;" aria-valuenow="{{ form.avancement.vars.value }}" aria-valuemin="0" aria-valuemax="100">{{ form.avancement.vars.value }}%</div>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <button type="submit" class="btn btn-success text-white me-2" style="width: 150px; transition: transform 0.2s;">
+                        <i class="fas fa-check-circle"></i> Modifier
+                    </button>
+                    
+                    <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal" onclick="window.location.href='{{ path('projet_list') }}'" style="width: 150px; transition: transform 0.2s;">
+                        <i class="fas fa-times-circle me-2"></i> Annuler
+                    </button>
+                </div>
+                {{ form_end(form) }}
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript pour activer le modal et gérer le calcul dynamique de la date de fin -->
+    <script type="text/javascript">
+        window.onload = function() {
+            // Activer le modal
+            var modalElement = document.getElementById('editProjectModal');
+            var modalInstance = new bootstrap.Modal(modalElement);
+            modalInstance.show();
+
+            // Calcul automatique de la Date de Fin à partir de la Durée et de la Date de Début
+            function calculateDateFin() {
+                var duree = parseInt(document.getElementById('dureeInput').value) || 0;
+                var dateDebutValue = document.getElementById('dateDebutInput').value;
+                if (dateDebutValue) {
+                    var dateDebut = new Date(dateDebutValue);
+                    if (!isNaN(dateDebut.getTime())) {
+                        // Ajouter la durée en jours à la date de début
+                        dateDebut.setDate(dateDebut.getDate() + duree);
+                        var dateFinString = dateDebut.toISOString().split('T')[0];
+                        document.getElementById('dateFinInput').value = dateFinString;
+                    }
+                }
+            }
+
+            // Mettre à jour la date de fin quand la durée ou la date de début change
+            document.getElementById('dureeInput').addEventListener('input', calculateDateFin);
+            document.getElementById('dateDebutInput').addEventListener('change', calculateDateFin);
+        };
+    </script>
+
+    <style>
+        .btn {
+            transition: transform 0.2s, background-color 0.3s;
+        }
+        .btn:hover {
+            transform: scale(1.05);
+            background-color: #0056b3;
+        }
+    </style>
+
+</div>
+{% endblock %}

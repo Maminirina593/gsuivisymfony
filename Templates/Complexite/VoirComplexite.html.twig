@@ -1,0 +1,35 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Voir Complexité{% endblock %}
+
+{% block body %}
+<div class="container mt-5" style="margin-top: 100px; padding-top:100px">
+    <div class="card shadow-lg rounded-3" style="padding: 2rem 1.5rem;">
+        <!-- Titre avec fond personnalisé gris #91c4c6 -->
+        <div class="card-header" style="background-color: #91c4c6; color: white;">
+            <h2 class="text-center mb-0">Détails de la Complexité</h2>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered">
+                <tr>
+                    <th>ID</th>
+                    <td>{{ complexite.id }}</td>
+                </tr>
+                <tr>
+                    <th>Nom Complexité</th>
+                    <td>{{ complexite.DegreC }}</td>
+                </tr>
+            </table>
+
+            <div class="d-flex justify-content-center gap-3 mt-4">
+                <a href="{{ path('complexite_list') }}" class="btn btn-secondary btn-md">
+                    <i class="fas fa-arrow-left"></i> Retour à la liste
+                </a>
+                <a href="{{ path('complexite_edit', {'id': complexite.id}) }}" class="btn btn-warning btn-md">
+                    <i class="fas fa-edit"></i> Modifier
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

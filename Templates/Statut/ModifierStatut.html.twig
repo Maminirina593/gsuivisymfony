@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier un Statut{% endblock %}
+
+{% block body %}
+<div class="container mt-5" style="margin-top: 100px; padding-top: 100px">
+    <!-- Modal de modification de statut -->
+    <div class="modal fade" id="editStatutModal" tabindex="-1" aria-labelledby="editStatutModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg"> <!-- Changer en modal-lg pour élargir le modal -->
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="editStatutModalLabel">Modifier un Statut</h5>
+                    <!-- Bouton "X" : ajouter la redirection vers la liste -->
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" onclick="window.location.href='{{ path('statut_list') }}'"></button>
+                </div>
+                <div class="modal-body">
+                    {{ form_start(form, {'attr': {'class': 'needs-validation'}}) }}
+                    <div class="mb-4">
+                        {{ form_label(form.libelleS, 'Nom du Statut', {'label_attr': {'class': 'form-label'}}) }}
+                        {{ form_widget(form.libelleS, {'attr': {'class': 'form-control form-control-lg', 'placeholder': 'Saisissez le nom du statut'}}) }} <!-- Élargir le champ -->
+                        {{ form_errors(form.libelleS) }}
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-center"> <!-- Centrer les boutons -->
+                    <!-- Bouton "Annuler" : redirection vers la liste -->
+                    <button type="button" class="btn btn-secondary me-2" data-bs-dismiss="modal" onclick="window.location.href='{{ path('statut_list') }}'">Annuler</button>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-check-circle"></i> Modifier
+                    </button>
+                </div>
+                    {{ form_end(form) }}
+            </div>
+        </div>
+    </div>
+
+    <!-- Ouvrir le modal -->
+    <script type="text/javascript">
+        window.onload = function() {
+            new bootstrap.Modal(document.getElementById('editStatutModal')).show();
+        };
+    </script>
+</div>
+
+{% endblock %}

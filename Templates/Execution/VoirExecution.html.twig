@@ -1,0 +1,36 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Voir Exécution{% endblock %}
+
+{% block body %}
+<div class="container mt-5" style="margin-top: 100px; padding-top:100px">
+    <div class="card shadow-lg rounded-3" style="padding: 2rem 1.5rem;">
+        <!-- Titre avec fond personnalisé gris #91c4c6 -->
+        <div class="card-header" style="background-color: #91c4c6; color: white;">
+            <h2 class="text-center mb-0">Détails de l'Exécution</h2>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered">
+                <tr>
+                    <th>ID</th>
+                    <td>{{ execution.id }}</td>
+                </tr>
+               
+                <tr>
+                    <th>Mode d'Exécution</th>
+                    <td>{{ execution.ModeE }}</td>
+                </tr>
+            </table>
+
+            <div class="d-flex justify-content-center gap-3 mt-4">
+                <a href="{{ path('execution_list') }}" class="btn btn-secondary btn-md">
+                    <i class="fas fa-arrow-left"></i> Retour à la liste
+                </a>
+                <a href="{{ path('execution_edit', {'id': execution.id}) }}" class="btn btn-warning btn-md">
+                    <i class="fas fa-edit"></i> Modifier
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

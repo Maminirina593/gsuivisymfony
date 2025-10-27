@@ -1,0 +1,19 @@
+<h1>Historique des Actions pour le Projet "{{ historique[0].projet.nomP }}"</h1>
+<table>
+    <thead>
+        <tr>
+            <th>Action</th>
+            <th>Date</th>
+            <th>Utilisateur</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for entry in historique %}
+            <tr>
+                <td>{{ entry.action }}</td>
+                <td>{{ entry.dateAction|date('d/m/Y H:i') }}</td>
+                <td>{{ entry.user ? entry.user.username : 'Système' }}</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>

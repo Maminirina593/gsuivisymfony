@@ -1,0 +1,104 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier un Membre d'Équipe{% endblock %}
+
+{% block body %}
+<div class="container mt-5" style="padding-top: 100px;">
+    <!-- Modal de modification de membre d'équipe -->
+    <div class="modal fade" id="editMembreEquipeModal" tabindex="-1" aria-labelledby="editMembreEquipeModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content shadow-lg rounded-4">
+                <div class="modal-header text-center border-0">
+                    <h3 class="modal-title text-primary fw-bold w-100" id="editMembreEquipeModalLabel">
+                        Modifier un Membre d'Équipe
+                    </h3>
+                    <!-- Bouton "X" : redirection vers la liste -->
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body bg-light p-4">
+                    {{ form_start(form, {'attr': {'class': 'needs-validation'}}) }}
+                    
+                    <!-- Champ Nom du Membre -->
+                    <div class="mb-3">
+                        {{ form_label(form.nom, 'Nom', {'label_attr': {'class': 'form-label text-muted'}}) }}
+                        {{ form_widget(form.nom, {
+                            'attr': {
+                                'class': 'form-control form-control-lg border-2 rounded-3 shadow-sm bg-white',
+                                'placeholder': 'Entrez le nom',
+                                'style': 'background-color: #f5f7fa; border: 2px solid #ccc;'
+                            }
+                        }) }}
+                        {{ form_errors(form.nom) }}
+                    </div>
+                    
+                    <!-- Champ Prénom du Membre -->
+                    <div class="mb-3">
+                        {{ form_label(form.prenom, 'Prénom', {'label_attr': {'class': 'form-label text-muted'}}) }}
+                        {{ form_widget(form.prenom, {
+                            'attr': {
+                                'class': 'form-control form-control-lg border-2 rounded-3 shadow-sm bg-white',
+                                'placeholder': 'Entrez le prénom',
+                                'style': 'background-color: #f5f7fa; border: 2px solid #ccc;'
+                            }
+                        }) }}
+                        {{ form_errors(form.prenom) }}
+                    </div>
+                    
+                    <!-- Champ Équipe (Liste déroulante) -->
+                    <div class="mb-3">
+                        {{ form_label(form.equipe, 'Équipe', {'label_attr': {'class': 'form-label text-muted'}}) }}
+                        {{ form_widget(form.equipe, {
+                            'attr': {
+                                'class': 'form-select form-select-lg border-2 rounded-3 shadow-sm bg-white',
+                                'style': 'background-color: #f5f7fa; border: 2px solid #ccc;'
+                            }
+                        }) }}
+                        {{ form_errors(form.equipe) }}
+                    </div>
+
+                    <!-- Champ Fonction (Liste déroulante) -->
+                    <div class="mb-3">
+                        {{ form_label(form.fonction, 'Fonction', {'label_attr': {'class': 'form-label text-muted'}}) }}
+                        {{ form_widget(form.fonction, {
+                            'attr': {
+                                'class': 'form-select form-select-lg border-2 rounded-3 shadow-sm bg-white',
+                                'style': 'background-color: #f5f7fa; border: 2px solid #ccc;'
+                            }
+                        }) }}
+                        {{ form_errors(form.fonction) }}
+                    </div>
+                </div>
+                
+                <!-- Footer avec boutons alignés en bas -->
+                <div class="modal-footer justify-content-center">
+                    <button type="button" class="btn btn-outline-secondary me-2" data-bs-dismiss="modal" onclick="window.location.href='{{ path('liste_membre_equipe') }}'">
+                        <i class="fas fa-times-circle me-2"></i> Annuler
+                    </button>
+                    <button type="submit" class="btn btn-success text-white">
+                        <i class="fas fa-check-circle"></i> Modifier
+                    </button>
+                </div>
+                {{ form_end(form) }}
+            </div>
+        </div>
+    </div>
+    <!-- Ouvrir le modal -->
+    <script type="text/javascript">
+        window.onload = function() {
+            var modalElement = document.getElementById('editMembreEquipeModal');
+            var modalInstance = new bootstrap.Modal(modalElement);
+
+            // Ouvrir la modale à l'initialisation
+            modalInstance.show();
+
+            // Ajouter un événement pour fermer la modale et rediriger lorsque l'on clique à l'extérieur
+            modalElement.addEventListener('click', function(event) {
+                // Vérifier si l'événement de clic vient de l'extérieur de la modale
+                if (!event.target.closest('.modal-dialog')) {
+                    window.location.href = '{{ path('liste_membre_equipe') }}';
+                }
+            });
+        };
+    </script>
+</div>
+{% endblock %}

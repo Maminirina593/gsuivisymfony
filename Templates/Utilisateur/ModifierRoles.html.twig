@@ -1,0 +1,48 @@
+{# templates/Utilisateur/ModifierRoles.html.twig #}
+
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier les rôles de l'utilisateur{% endblock %}
+
+{% block body %}
+    <div class="container mt-5" style="margin-top: 10cm;">
+        <div class="card shadow-lg">
+            <div class="card-body">
+                <h1 class="text-center mb-4">Modifier le rôle</h1>
+
+                {# Afficher un message flash si l'opération a été un succès #}
+                {% for message in app.flashes('success') %}
+                    <div class="alert alert-success">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+                
+                {{ form_start(form) }}
+                    <div class="mb-4">
+                        <label for="userEmail" class="form-label">
+                            <i class="fas fa-envelope"></i> Email
+                        </label>
+                        <input type="email" class="form-control" id="userEmail" value="{{ user.email }}" disabled>
+                    </div>
+
+                    <div class="mb-4">
+                        <label for="roles" class="form-label">
+                            <i class="fas fa-users-cog"></i> Sélectionnez les rôles
+                        </label>
+                        {# Liste déroulante pour la sélection des rôles #}
+                        {{ form_row(form.roles, {'attr': {'class': 'form-select'}}) }}
+                    </div>
+
+                    <div class="d-flex justify-content-between">
+                        <button type="submit" class="btn btn-success">
+                            <i class="fas fa-save"></i> Enregistrer les modifications
+                        </button>
+                        <a href="{{ path('utilisateur_list') }}" class="btn btn-outline-secondary">
+                            <i class="fas fa-arrow-left"></i> Retour à la liste
+                        </a>
+                    </div>
+                {{ form_end(form) }}
+            </div>
+        </div>
+    </div>
+{% endblock %}

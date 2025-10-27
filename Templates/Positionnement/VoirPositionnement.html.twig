@@ -1,0 +1,51 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Voir Positionnement{% endblock %}
+
+{% block body %}
+<div class="container mt-5" style="margin-top: 100px; padding-top:100px">
+    <div class="card shadow-lg rounded-3" style="padding: 2rem 1.5rem;">
+        <!-- Titre avec fond personnalisé gris #91c4c6 -->
+        <div class="card-header" style="background-color: #91c4c6; color: white;">
+            <h2 class="text-center mb-0">Détails du Positionnement</h2>
+        </div>
+        <div class="card-body">
+            <table class="table table-bordered">
+                <tr>
+                    <th>ID</th>
+                    <td>{{ positionnement.id }}</td>
+                </tr>
+
+                <tr>
+                    <th>Tâche</th>
+                    <td>{{ positionnement.tache.nom }}</td> <!-- Affiche le nom de la tâche associée -->
+                </tr>
+
+                <tr>
+                    <th>Progression</th>
+                    <td>{{ positionnement.progression }}%</td> <!-- Affiche la progression -->
+                </tr>
+
+                <tr>
+                    <th>Date du Positionnement</th>
+                    <td>{{ positionnement.datePositionnement|date('d/m/Y') }}</td> <!-- Affiche la date du positionnement -->
+                </tr>
+
+                <tr>
+                    <th>Description</th>
+                    <td>{{ positionnement.description }}</td> <!-- Affiche la description -->
+                </tr>
+            </table>
+
+            <div class="d-flex justify-content-center gap-3 mt-4">
+                <a href="{{ path('positionnement_list') }}" class="btn btn-secondary btn-md">
+                    <i class="fas fa-arrow-left"></i> Retour à la liste
+                </a>
+                <a href="{{ path('positionnement_edit', {'id': positionnement.id}) }}" class="btn btn-warning btn-md">
+                    <i class="fas fa-edit"></i> Modifier
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,142 @@
+<div class="sidebar">
+    <div class="navbar-brand text-center p-3">
+        <img src="{{ asset('assets/images/logo-dgi.jpg') }}" alt="Logo DGI" class="sidebar-logo img-fluid mb-2" style="max-width: 80px;">
+    </div>
+    <!-- Ligne horizontale -->
+    <hr style="border: 3px solid #fff; margin: 10px 0;">
+    <ul class="list-unstyled">
+        <li><a href="{{ path('app_dashboard') }}" class="d-flex align-items-center p-3 text-white text-decoration-none rounded-3 hover-bg-light">
+            <i class="fas fa-chart-line me-2"></i> Tableau de bord</a></li>
+        
+        <!-- Dropdown Menu pour Gestion Projets -->
+        <li class="dropdown">
+            <a href="#" class="d-flex align-items-center p-3 text-white text-decoration-none rounded-3 hover-bg-light dropdown-toggle" data-bs-toggle="dropdown" aria-expanded="false">
+                <i class="fas fa-folder me-2"></i> Gestion Projets <i class="fas fa-chevron-down ms-auto"></i>
+            </a>
+            <ul class="dropdown-menu bg-info rounded-3 p-0">
+                <li><a href="{{ path('projet_list') }}" class="dropdown-item text-white"><i class="fas fa-cogs me-2"></i> Projet</a></li>
+                <li><a href="{{ path('categorie_list') }}" class="dropdown-item text-white"><i class="fas fa-tags me-2"></i> Catégorie</a></li>
+                <li><a href="{{ path('statut_list') }}" class="dropdown-item text-white"><i class="fas fa-bullseye me-2"></i> Statut</a></li>
+                
+            </ul>
+        </li>
+
+        <li><a href="{{ path('tache_list') }}" class="d-flex align-items-center p-3 text-white text-decoration-none rounded-3 hover-bg-light">
+            <i class="fas fa-tasks me-2"></i> Tâche</a></li>
+        <li><a href="{{ path('equipe_list') }}" class="d-flex align-items-center p-3 text-white text-decoration-none rounded-3 hover-bg-light">
+            <i class="fas fa-users me-2"></i> Équipe</a></li>
+        <li><a href="{{path('liste_membre_equipe')}}" class="d-flex align-items-center p-3 text-white text-decoration-none rounded-3 hover-bg-light">
+            <i class="fas fa-id-badge me-2"></i> Membre d'Equipe</a></li>
+        <li><a href="{{path('individu_list')}}" class="d-flex align-items-center p-3 text-white text-decoration-none rounded-3 hover-bg-light">
+            <i class="fas fa-user me-2"></i> Individus</a></li>
+        <li><a href="{{ path('liste_direction') }}" class="d-flex align-items-center p-3 text-white text-decoration-none rounded-3 hover-bg-light">
+            <i class="fas fa-building me-2"></i> Direction</a></li>
+        <li><a href="{{ path('fonction_list') }}" class="d-flex align-items-center p-3 text-white text-decoration-none rounded-3 hover-bg-light">
+            <i class="fas fa-briefcase me-2"></i> Fonction</a></li>
+            {# --- Partie réservée aux admins --- #}
+        {% if is_granted('ROLE_ADMIN') %}
+        <hr style="border: 3px solid #fff; margin: 10px 0;">
+
+        <li><a href="{{ path('utilisateur_list') }}" class="d-flex align-items-center p-3 text-white text-decoration-none rounded-3 hover-bg-light">
+            <i class="fas fa-user-cog me-2"></i> Gestion Utilisateurs</a></li>
+        
+        <li><a href="{{path('app_historique')}}" class="d-flex align-items-center p-3 text-white text-decoration-none rounded-3 hover-bg-light">
+            <i class="fas fa-history me-2"></i> Historique</a></li>
+      
+    {% endif %}
+       
+    </ul>
+</div>
+
+<!-- Bootstrap 5 CSS (ajoutez-le dans le head de votre document) -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+<!-- Ajoutez FontAwesome pour les icônes -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+
+<!-- Bootstrap 5 JS (ajoutez-le juste avant la fermeture de la balise body) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+<style>
+    /* Barre latérale */
+    .sidebar {
+        width: 250px;
+        background: #76aaaa;
+        color: #fff;
+        height: 100%;
+        position: fixed;
+        box-shadow: 2px 0 5px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        margin-top: -50px;
+    }
+
+    .sidebar.hidden {
+        transform: translateX(-250px);
+    }
+
+    /* Ligne horizontale entre le logo et le menu */
+    hr {
+        border: 3px solid #fff;
+        margin: 15px 0;
+    }
+
+    /* Effet hover sur les éléments */
+    .sidebar ul li:hover,
+    .dropdown-toggle:hover {
+        background-color: #a9d9de !important;
+        border-radius: 12px;
+    }
+
+    /* Logo et texte au survol */
+    .sidebar .navbar-brand img.sidebar-logo {
+        max-width: 80px;
+        margin-bottom: 0.5rem;
+    }
+
+    .sidebar ul li a {
+        padding: 0.8rem 1rem;
+        margin: 0.5rem 0;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        transition: background-color 0.3s ease;
+    }
+
+    .dropdown-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .dropdown-menu {
+        background-color: #76aaaa;
+        border-radius: 12px;
+        padding: 0;
+    }
+
+    .dropdown-item:hover {
+        background-color: #a9d9de;
+    }
+
+    /* Alignement de l'icône dans le dropdown */
+    .dropdown-item i {
+        margin-right: 10px;
+    }
+
+    /* Centrer le contenu du menu déroulant */
+    .dropdown-menu {
+        text-align: center;
+    }
+
+    /* Transitions fluides */
+    .sidebar ul li,
+    .dropdown-item {
+        transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+    .sidebar ul li:hover {
+        transform: scale(1.05);
+    }
+</style>

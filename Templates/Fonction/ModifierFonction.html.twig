@@ -1,0 +1,65 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier une Fonction{% endblock %}
+
+{% block body %}
+<div class="container mt-5" style="padding-top: 100px;">
+
+    <!-- Modal de modification de fonction -->
+    <div class="modal fade" id="modifyFonctionModal" tabindex="-1" aria-labelledby="modifyFonctionModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg" style="max-width: 600px;">
+            <div class="modal-content shadow-lg rounded-4 animate__animated animate__fadeIn" style="min-height: 400px;"> <!-- Hauteur augmentée -->
+                <div class="modal-header text-center border-0">
+                    <h3 class="modal-title text-primary fw-bold w-100" id="modifyFonctionModalLabel" style="text-align: center;">
+                        Modifier une Fonction
+                    </h3>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" onclick="window.location.href='{{ path('fonction_list') }}'"></button>
+                </div>
+                <div class="modal-body bg-light p-4">
+
+                    {{ form_start(form, {'attr': {'class': 'needs-validation'}}) }}
+
+                    <div class="mb-4">
+                        {{ form_label(form.nomF, 'Nom de la Fonction', {'label_attr': {'class': 'form-label text-muted'}}) }}
+                        {{ form_widget(form.nomF, {
+                            'attr': {
+                                'class': 'form-control form-control-lg border-2 rounded-3 shadow-sm bg-white',
+                                'placeholder': 'Saisissez le nom de la fonction',
+                                'style': 'background-color: #f5f7fa; border: 2px solid #ccc;'
+                            }
+                        }) }}
+                        {{ form_errors(form.nomF) }}
+                    </div>
+
+                </div>
+                <div class="modal-footer justify-content-center">
+                    <button type="submit" class="btn btn-success text-white me-2 animate__animated animate__bounceIn">
+                        <i class="fas fa-check-circle"></i> Modifier
+                    </button>
+                    
+                    <button type="button" class="btn btn-outline-secondary animate__animated animate__bounceIn" data-bs-dismiss="modal" onclick="window.location.href='{{ path('fonction_list') }}'">
+                        <i class="fas fa-times-circle me-2"></i> Annuler
+                    </button>
+                </div>
+                {{ form_end(form) }}
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript pour activer le modal -->
+    <script type="text/javascript">
+        window.onload = function() {
+            var modalElement = document.getElementById('modifyFonctionModal');
+            var modalInstance = new bootstrap.Modal(modalElement);
+            modalInstance.show();
+
+            modalElement.addEventListener('click', function(event) {
+                if (!event.target.closest('.modal-dialog')) {
+                    window.location.href = '{{ path('fonction_list') }}';
+                }
+            });
+        };
+    </script>
+
+</div>
+{% endblock %}

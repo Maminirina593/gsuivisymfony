@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Liste des Projets</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --text: #333;
+            --border: #dee2e6;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            margin: 0;
+            padding: 40px;
+            color: var(--text);
+            background-color: #fff;
+            line-height: 1.6;
+        }
+
+        .document-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-radius: 8px;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--secondary);
+        }
+
+        .hierarchy {
+            width: 65%;
+        }
+
+        .hierarchy-line {
+            position: relative;
+            margin-bottom: 8px;
+            padding-bottom: 8px;
+        }
+
+        .hierarchy-line::after {
+            content: "--------";
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            color: var(--secondary);
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        .hierarchy-main {
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 16px;
+            margin-bottom: 12px;
+        }
+
+        .hierarchy-sub {
+            font-size: 14px;
+            color: var(--dark);
+            margin-left: 20px;
+        }
+
+        .national-identity {
+            width: 30%;
+            text-align: right;
+            padding-top: 10px;
+        }
+
+        .national-identity h2 {
+            color: var(--accent);
+            font-size: 18px;
+            font-weight: 700;
+            margin: 0 0 5px 0;
+        }
+
+        .national-identity p {
+            font-style: italic;
+            color: var(--dark);
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .main-title {
+            text-align: center;
+            color: var(--primary);
+            font-size: 24px;
+            margin: 30px 0;
+            padding-bottom: 10px;
+            position: relative;
+        }
+
+        .main-title::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+        }
+
+        .projects-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0;
+            margin: 30px 0;
+            font-size: 14px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .projects-table th {
+            background: linear-gradient(135deg, var(--primary), var(--dark));
+            color: white;
+            padding: 12px 15px;
+            text-align: center;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .projects-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+            text-align: center;
+        }
+
+        .projects-table tr:nth-child(even) {
+            background-color: var(--light);
+        }
+
+        .projects-table tr:hover {
+            background-color: rgba(52, 152, 219, 0.1);
+        }
+
+        .status-active {
+            color: #27ae60;
+            font-weight: 600;
+            background-color: rgba(39, 174, 96, 0.1);
+            padding: 3px 8px;
+            border-radius: 12px;
+            display: inline-block;
+        }
+
+        .status-inactive {
+            color: var(--accent);
+            font-weight: 600;
+            background-color: rgba(231, 76, 60, 0.1);
+            padding: 3px 8px;
+            border-radius: 12px;
+            display: inline-block;
+        }
+
+        .no-projects {
+            text-align: center;
+            padding: 30px;
+            color: #777;
+            font-style: italic;
+            background-color: var(--light);
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .footer {
+            margin-top: 50px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--dark);
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 20px;
+            }
+
+            .header-container {
+                flex-direction: column;
+            }
+
+            .hierarchy, .national-identity {
+                width: 100%;
+            }
+
+            .national-identity {
+                text-align: left;
+                margin-top: 20px;
+            }
+
+            .projects-table {
+                font-size: 13px;
+            }
+
+            .projects-table th,
+            .projects-table td {
+                padding: 8px 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="document-container">
+        <div class="header-container">
+            <div class="hierarchy">
+                <div class="national-identity">
+                    <h2>REPOBLIKAN'I MADAGASIKARA</h2>
+                    <p>Tanindrazana - Fahafahana - Fandrosoana</p>
+                </div>
+                <div class="hierarchy-line">
+                    <div class="hierarchy-main">MINISTÈRE DE L'ÉCONOMIE ET DES FINANCES</div>
+                </div>
+                <div class="hierarchy-line">
+                    <div class="hierarchy-sub">SECRÉTARIAT GÉNÉRAL</div>
+                </div>
+                <div class="hierarchy-line">
+                    <div class="hierarchy-main">DIRECTION GÉNÉRALE DES IMPÔTS</div>
+                </div>
+                <div class="hierarchy-line">
+                    <div class="hierarchy-sub">SERVICE DU SYSTÈME D'INFORMATION FISCAL</div>
+                </div>
+            </div>
+        </div>
+
+        <h1 class="main-title">LISTE DES PROJETS</h1>
+
+        <table class="projects-table">
+            <thead>
+                <tr>
+                    <th>ID Projet</th>
+                    <th>Nom Projet</th>
+                    <th>Description Projet</th>
+                    <th>Date de Début</th>
+                    <th>Date de Fin</th>
+                    <th>Catégorie Projet</th>
+                    <th>Avancement</th>
+                    <th>Statut Projet</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for project in projects %}
+                <tr>
+                    <td>{{ project.id }}</td>
+                    <td><strong>{{ project.nomP }}</strong></td>
+                    <td>{{ project.description }}</td>
+                    <td>{{ project.dateDebut ? project.dateDebut|date('d/m/Y') : 'N/A' }}</td>
+                    <td>{{ project.dateFin ? project.dateFin|date('d/m/Y') : 'N/A' }}</td>
+                    <td>{{ project.categorie.libelleC }}</td>
+                    <td>{{ project.avancement }}%</td>
+                    <td>
+                        <span class="{% if project.statut.libelleS == 'Actif' %}status-active{% else %}status-inactive{% endif %}">
+                            {{ project.statut.libelleS }}
+                        </span>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="8">
+                        <div class="no-projects">Aucun projet disponible</div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="footer">
+            © {{ "now"|date("Y") }} Ministère de l'Économie et des Finances - Direction Générale des Impôts<br>
+            Service du Système d'Information Fiscal
+        </div>
+    </div>
+</body>
+</html>
